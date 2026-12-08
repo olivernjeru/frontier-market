@@ -4,6 +4,7 @@ type: software
 title: "frontier_market: a simulator of the fictional Frontier Market Exchange"
 version: "0.1.0"
 date-released: "2026-12-08"
+doi: "10.5281/zenodo.24969083"
 license: Apache-2.0
 repository-code: "https://github.com/olivernjeru/frontier-market"
 url: "https://github.com/olivernjeru/frontier-market"

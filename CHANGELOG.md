@@ -3,6 +3,21 @@
 Changes to `frontier_market`, newest first. A change that moves a default output also
 moves the frozen fingerprints in the test suite, and its entry says so.
 
+## Unreleased
+
+Changes to the repository only: every file under `frontier_market/` and `tests/` is
+byte-identical to 0.1.0.
+
+- **Continuous integration.** GitHub Actions runs the full test suite on Python 3.11,
+  3.12 and 3.13 on every push to `main`.
+- **Citation.** `CITATION.cff` gives the DOI that cites every version,
+  10.5281/zenodo.24969083.
+- **Packaging.** `pyproject.toml` sets `include-package-data = false`, so building the
+  wheel gives no setuptools warning about the two configuration data folders. The
+  wheel's contents are unchanged.
+- **Housekeeping.** A `.gitignore` for the files that installing and testing leave in a
+  copy of the repository, and a support statement in `CONTRIBUTING.md`.
+
 ## 0.1.0 (2026-12-08)
 
 The first public release.

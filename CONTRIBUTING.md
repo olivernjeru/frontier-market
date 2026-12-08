@@ -15,6 +15,10 @@ A result that disagrees with the documentation is worth reporting. Figures in th
 documentation name the run that produced them, so they can be checked against a fresh
 run.
 
+## Support
+
+Issues are answered as time allows; there is no guaranteed response time.
+
 ## Code contributions
 
 Code contributions are not accepted at present: please do not open pull requests.

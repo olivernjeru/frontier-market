@@ -40,6 +40,13 @@ parquet = ["pyarrow>=16.0"]
 # Everything the full test suite needs.
 dev = ["pytest>=7.0", "pyarrow>=16.0", "matplotlib>=3.10.9"]
 
+[tool.setuptools]
+# Data ships only through [tool.setuptools.package-data] below. With the
+# default (true), setuptools also reads its file manifest and warns that the two
+# data folders, which have no __init__.py, are packages it would ignore. The
+# wheel's contents are the same either way.
+include-package-data = false
+
 [tool.setuptools.dynamic]
 version = { attr = "frontier_market.__version__" }
 

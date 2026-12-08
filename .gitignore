@@ -1,0 +1,6 @@
+# What installing (pip install .) and testing (pytest) leave in a copy of the
+# repository.
+__pycache__/
+.pytest_cache/
+build/
+*.egg-info/
