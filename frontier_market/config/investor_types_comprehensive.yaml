@@ -1,0 +1,462 @@
+# FME investor types: the participant archetypes
+# ===================================================================
+# The archetypes a roster seats (participants/registry.py), one block each.
+#
+# Sources. Each brokerage rate is a negotiated rate set against the 1.76 % cap
+# of the schedule in force from 11 March 2016 (sources document, section 5.1);
+# the fee engine charges the same share of the cap in force on each trade date,
+# with the era's statutory levies, stamp duties and VAT. No type carries a
+# minimum commission: the statutory schedule sets maximum rates and no minimum
+# for secondary trades. A study can set minimum_commission_fmu. Retail's holding
+# period follows Barber and Odean (2000). Every other value is a stylized design
+# choice that describes a type's role, not a measurement (sources document,
+# section 10.2).
+#
+# Each investor type has:
+#   - fee_tier: the negotiated brokerage rate (foreign investors add an FX
+#     conversion spread)
+#   - capital_range: typical and minimum capital in FMU
+#   - position_limits: the largest share of equity per stock, per sector and in
+#     TIER_3 names
+#   - trading_behavior: rebalancing cadence, holding period, risk tolerance and
+#     trading style
+#   - typical_universe: preferred liquidity tiers and the number of names
+#   - compliance: shorting and market-making permissions, the approval
+#     threshold and risk limits
+
+investor_types:
+  # =============================================================================
+  # 1. Retail investors (individual traders)
+  # =============================================================================
+  # Sourced: the brokerage rate (the statutory cap) and the holding period
+  # (Barber and Odean 2000). Every other value is a stylized design choice.
+  retail:
+    description: "Individual retail investors trading personal accounts"
+    fee_tier:
+      brokerage_rate: 0.0176 # 1.76% (standard FME retail rate)
+    capital_range:
+      min_fmu: 50000 # 50K FMU
+      typical_fmu: 500000 # 500K FMU
+    position_limits:
+      max_position_pct: 0.05 # Max 5% per stock (conservative for retail)
+      max_sector_pct: 0.40 # Max 40% per sector
+      max_tier3_exposure: 0.20 # Max 20% in TIER_3 (illiquid stocks)
+    trading_behavior:
+      # Source: Barber & Odean (2000), "Trading Is Hazardous to Your Wealth:
+      # The Common Stock Investment Performance of Individual Investors",
+      # Journal of Finance 55(2) 773-806. The average household turns over
+      # 75 % of its portfolio a year (p. 773); the most active fifth turns
+      # over 21.49 % a month (Table V, Panel A), "more than 250 percent" a
+      # year (p. 775). This archetype is the active retail trader (momentum
+      # style, weekly rebalancing), so the active fifth is the anchor:
+      # 250 %/yr -> 252 / 2.5 = 101 days.
+      #
+      # The implied cost drag, 2 * 0.0210 * 2.5 = 10.5 %/yr (1.76 % brokerage
+      # plus the reference schedule's 0.34 % levies a side;
+      # InvestorArchetype.implied_annual_cost_drag), follows from FME's
+      # schedule at that turnover, not from the paper, whose most active fifth
+      # paid less: the gap between its gross and net three-factor intercepts
+      # is 0.505 % a month, about 6.1 % a year (Table V, Panels B and C).
+      rebalancing_frequency_days: 5 # Weekly rebalancing
+      avg_holding_period_days: 101 # 250%/yr turnover (Barber & Odean 2000)
+      risk_tolerance: "medium"
+      trading_style: "momentum" # Follow trends
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2"] # Prefer liquid stocks
+      max_stocks: 15 # Focus on 10-15 stocks
+    compliance:
+      can_market_make: false
+      can_short_sell: false
+      requires_approval_threshold_fmu: 10000000 # Trades >10M need approval
+
+  # =============================================================================
+  # 2. High-net-worth individuals (HNWI)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  hnwi:
+    description: "High net worth individual investors (private wealth)"
+    fee_tier:
+      brokerage_rate: 0.0140 # 1.40% (negotiated retail rate)
+    capital_range:
+      min_fmu: 5000000 # 5M FMU
+      typical_fmu: 20000000 # 20M FMU
+    position_limits:
+      max_position_pct: 0.10 # Max 10% per stock
+      max_sector_pct: 0.45 # Max 45% per sector
+      max_tier3_exposure: 0.25
+    trading_behavior:
+      rebalancing_frequency_days: 10 # Bi-weekly
+      avg_holding_period_days: 90 # Quarterly turnover
+      risk_tolerance: "medium"
+      trading_style: "balanced" # Mix of value and growth
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2"] # Prefer liquid stocks
+      max_stocks: 20 # Diversified portfolio
+    compliance:
+      can_market_make: false
+      can_short_sell: false
+      requires_approval_threshold_fmu: 50000000
+
+  # =============================================================================
+  # 3. Institutional investors (pension funds, insurance companies)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  institutional:
+    description: "Institutional investors (pension funds, insurance, endowments)"
+    fee_tier:
+      brokerage_rate: 0.0120 # 1.20% (institutional rate)
+    capital_range:
+      min_fmu: 100000000 # 100M FMU
+      typical_fmu: 1000000000 # 1B FMU
+    position_limits:
+      max_position_pct: 0.15 # Max 15% per stock
+      max_sector_pct: 0.50 # Max 50% per sector (sector rotation strategies)
+      max_tier3_exposure: 0.10 # Avoid illiquid stocks
+    trading_behavior:
+      rebalancing_frequency_days: 21 # Monthly
+      avg_holding_period_days: 180 # Semi-annual turnover
+      risk_tolerance: "low" # Conservative (fiduciary duty)
+      trading_style: "value" # Long-term value investing
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2"] # Highly liquid only
+      max_stocks: 25 # Well-diversified
+    compliance:
+      can_market_make: false
+      can_short_sell: false # Most pension funds prohibited
+      requires_approval_threshold_fmu: 100000000
+
+  # =============================================================================
+  # 4. Fund managers (mutual funds, hedge funds, asset managers)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  fund_manager:
+    description: "Professional fund managers (mutual funds, hedge funds, ETFs)"
+    fee_tier:
+      brokerage_rate: 0.0100 # 1.00% (volume discount)
+    capital_range:
+      min_fmu: 500000000 # 500M FMU
+      typical_fmu: 5000000000 # 5B FMU
+    position_limits:
+      max_position_pct: 0.20 # Max 20% per stock
+      max_sector_pct: 0.60 # Max 60% per sector (tactical allocation)
+      max_tier3_exposure: 0.15
+    trading_behavior:
+      rebalancing_frequency_days: 1 # Daily (active management)
+      avg_holding_period_days: 60 # 2-month turnover
+      risk_tolerance: "high" # Mandate to beat benchmark
+      trading_style: "quantitative" # Factor-based, systematic
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2", "TIER_3"] # All tiers for alpha
+      max_stocks: 28 # Full universe for factor strategies
+    compliance:
+      can_market_make: false
+      can_short_sell: true # Hedge funds can short (subject to rules)
+      requires_approval_threshold_fmu: 500000000
+
+  # =============================================================================
+  # 5. Market makers (liquidity providers)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  market_maker:
+    description: "Market makers providing liquidity (broker-dealers)"
+    fee_tier:
+      brokerage_rate: 0.0080 # 0.80% (negotiated market maker rate)
+    capital_range:
+      min_fmu: 1000000000 # 1B FMU (high capital requirement)
+      typical_fmu: 5000000000 # 5B FMU
+    position_limits:
+      max_position_pct: 0.25 # Max 25% per stock (inventory management)
+      max_sector_pct: 0.70 # Higher concentration allowed
+      max_tier3_exposure: 0.30 # Market make in all tiers
+    trading_behavior:
+      # Left at 1 day, and exempted from the cost-drag ceiling in
+      # ``participants/tests/test_archetype_economics.py``. Read naively this
+      # config implies 252 turns a year at 1.14%/side = 575% of capital per
+      # year, by far the worst number in the taxonomy -- but the formula does
+      # not describe this archetype. A maker earns the spread instead of
+      # paying it, so its turnover is revenue, not cost, and one-day inventory
+      # turnover is descriptively correct for the role.
+      #
+      # The exemption is conditional. It holds only when the maker's quotes
+      # rest: without ``build_scenario(enable_resting_orders=True)`` every
+      # fill, including a maker's, is priced as an aggressor by
+      # ``_execution_price``, so a two-sided quoter pays the spread on both
+      # legs and the 575% figure becomes real. simulation/README.md ("Resting
+      # orders") gives the seat's measured returns with and without the flag.
+      # Turn it on for any study whose conclusions involve this archetype.
+      rebalancing_frequency_days: 0.042 # Intraday (every hour)
+      avg_holding_period_days: 1 # Inventory turnover; earns the spread
+      risk_tolerance: "low" # Minimize directional risk
+      trading_style: "market_maker" # MarketMakerKit: inventory-aware, stress-responsive quoting
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2", "TIER_3"] # Provide liquidity in all tiers
+      max_stocks: 28 # Full universe for market making
+    compliance:
+      can_market_make: true # Can place limit orders on both sides
+      can_short_sell: true # For inventory management
+      requires_approval_threshold_fmu: 1000000000
+
+  # =============================================================================
+  # 6. Foreign investors (international capital)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  foreign_investor:
+    description: "Foreign institutional investors (FII)"
+    fee_tier:
+      brokerage_rate: 0.0110 # 1.10% (slightly higher for FX costs)
+      currency_conversion_spread_pct: 0.005 # 50 bps FX spread
+    capital_range:
+      min_fmu: 100000000 # 100M FMU
+      typical_fmu: 5000000000 # 5B FMU
+    position_limits:
+      max_position_pct: 0.15 # Max 15% per stock
+      max_sector_pct: 0.50 # Max 50% per sector
+      max_tier3_exposure: 0.05 # Prefer liquid stocks (can exit quickly)
+    trading_behavior:
+      rebalancing_frequency_days: 30 # Monthly (FX hedging costs)
+      avg_holding_period_days: 365 # Annual turnover
+      risk_tolerance: "medium"
+      trading_style: "macro" # Currency, political, economic factors
+    typical_universe:
+      tier_preference: ["TIER_1"] # Only highly liquid (exit risk)
+      max_stocks: 15 # Concentrated positions
+    compliance:
+      can_market_make: false
+      can_short_sell: false # Restricted in Frontier
+      requires_approval_threshold_fmu: 200000000
+
+  # =============================================================================
+  # 7. Crowdfunding investors (retail crowdfunding participants)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  crowdfunding_investor:
+    description: "Retail investors participating in equity crowdfunding (CMR licensed platforms)"
+    fee_tier:
+      brokerage_rate: 0.0176 # 1.76% (standard retail rate)
+    capital_range:
+      min_fmu: 5000 # 5K FMU minimum investment
+      typical_fmu: 50000 # 50K FMU typical investment
+    position_limits:
+      max_position_pct: 0.25 # Can concentrate in single crowdfunded stock
+      max_sector_pct: 0.80 # High sector concentration allowed (single company)
+      max_tier3_exposure: 1.00 # Crowdfunded stocks are typically illiquid
+    trading_behavior:
+      rebalancing_frequency_days: 90 # Quarterly (illiquid, lock-up periods)
+      avg_holding_period_days: 365 # Annual (many have lock-up periods)
+      risk_tolerance: "high" # High risk, venture-style investments
+      trading_style: "buy_hold" # Buy and hold, limited secondary market
+    typical_universe:
+      tier_preference: ["TIER_3"] # Crowdfunded stocks are illiquid
+      max_stocks: 5 # Concentrated portfolio
+    compliance:
+      can_market_make: false
+      can_short_sell: false
+      requires_approval_threshold_fmu: 100000 # All investments need platform approval
+
+  # =============================================================================
+  # 8. Proprietary traders (trading desks)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  proprietary_trader:
+    description: "Proprietary trading desks (investment banks, trading firms)"
+    fee_tier:
+      brokerage_rate: 0.0090 # 0.90% (high volume discount)
+    capital_range:
+      min_fmu: 500000000 # 500M FMU
+      typical_fmu: 2000000000 # 2B FMU
+    position_limits:
+      max_position_pct: 0.20 # Max 20% per stock (high turnover)
+      max_sector_pct: 0.60 # Max 60% per sector
+      max_tier3_exposure: 0.20
+    trading_behavior:
+      # A configuration that spends its whole book on commission each year
+      # cannot be profitable under any strategy, so the holding period is
+      # derived, not chosen: it is the shortest that keeps the implied drag
+      # inside the ceiling declared in
+      # ``participants/tests/test_archetype_economics.py``
+      # (MAX_DEFENSIBLE_ANNUAL_COST_DRAG = 0.30). At 0.90% brokerage plus the
+      # reference schedule's 0.34% levies a side, 2 * 0.0124 * 252 / h <= 0.30
+      # gives h >= 20.8 days; 21 days, a calendar month of trading days,
+      # yields 29.8%/yr.
+      #
+      # A proprietary desk is usually a trading member dealing as principal,
+      # which pays itself no brokerage: its real cost is the statutory levies
+      # only (0.34%/side, per config/market_data/fees.yaml). FME charges this
+      # seat its 0.90% brokerage as well, so its costs are an upper bound for a
+      # member desk.
+      rebalancing_frequency_days: 1 # Daily (tactical trading)
+      avg_holding_period_days: 21 # 12x/yr; 29.8%/yr drag, inside the ceiling
+      risk_tolerance: "high" # Use leverage and derivatives
+      trading_style: "arbitrage" # Statistical arb, pairs trading
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2"] # Liquid for high turnover
+      max_stocks: 28 # Full universe for pairs/arb
+    compliance:
+      can_market_make: true # Some prop desks also make markets
+      can_short_sell: true
+      requires_approval_threshold_fmu: 500000000
+      risk_limits:
+        max_daily_loss_pct: 0.02 # 2% daily VaR limit
+
+  # =============================================================================
+  # 9. Passive and index investors (ETF and index-fund tracking)
+  # =============================================================================
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  passive_investor:
+    description: "Passive investors tracking FME indices (ETFs, index funds)"
+    fee_tier:
+      brokerage_rate: 0.0100 # 1.00% (institutional rate - low turnover)
+    capital_range:
+      min_fmu: 100000000 # 100M FMU
+      typical_fmu: 2000000000 # 2B FMU
+    position_limits:
+      max_position_pct: 0.15 # Max 15% per stock (index weight dependent)
+      max_sector_pct: 0.50 # Max 50% per sector (follows index)
+      max_tier3_exposure: 0.05 # Avoid illiquid stocks not in index
+    trading_behavior:
+      rebalancing_frequency_days: 30 # Monthly index rebalancing
+      avg_holding_period_days: 365 # Very low turnover (5-10x annual)
+      risk_tolerance: "low" # Match benchmark, minimize tracking error
+      trading_style: "index_tracking" # Match Index 20 or Index 25 index
+    typical_universe:
+      tier_preference: ["TIER_1"] # Index constituents only (highly liquid)
+      max_stocks: 25 # Index 20 or Index 25 constituents
+    compliance:
+      can_market_make: false
+      can_short_sell: false
+      requires_approval_threshold_fmu: 100000000
+
+  # =============================================================================
+  # 10. Long/short funds (market-neutral hedge funds)
+  # =============================================================================
+  # Dollar-neutral long/short overlay: long winners, short losers in equal
+  # notional, so the book carries little net market beta (a hedge).
+  # Uses covered short-selling via SLB, so the short leg is era-gated to 2017+
+  # by the SLB layer; earlier eras run long-only automatically.
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  long_short_fund:
+    description: "Market-neutral long/short hedge funds (dollar-neutral overlay)"
+    fee_tier:
+      brokerage_rate: 0.0090 # 0.90% (high-volume desk rate)
+    capital_range:
+      min_fmu: 500000000 # 500M FMU
+      typical_fmu: 3000000000 # 3B FMU
+    position_limits:
+      max_position_pct: 0.10 # Max 10% per name (diversified legs)
+      max_sector_pct: 0.50 # Net sector exposure (measured net for hedged books)
+      max_tier3_exposure: 0.10 # Liquid names (must short/cover cleanly)
+    trading_behavior:
+      rebalancing_frequency_days: 5 # Weekly rebalancing of the legs
+      avg_holding_period_days: 30
+      risk_tolerance: "medium" # Hedged: lower net risk than directional
+      trading_style: "long_short" # MarketNeutralLongShort behavior
+    typical_universe:
+      tier_preference: ["TIER_1", "TIER_2"] # Liquid for clean shorting
+      max_stocks: 20
+    compliance:
+      can_market_make: false
+      can_short_sell: true # Covered shorts via SLB (2017+)
+      market_neutral: true # Aggregate risk measured NET (offsetting legs cancel)
+      requires_approval_threshold_fmu: 500000000
+      risk_limits:
+        max_daily_loss_pct: 0.03 # 3% daily loss limit
+
+  # =============================================================================
+  # 11. Issuers (listed companies executing share buybacks)
+  # =============================================================================
+  # An issuer trades only its own ticker, buying shares into treasury under a
+  # BuybackProgram. Era-gated to the 2021+ buyback framework
+  # (EraProfile.buybacks_permitted); the BuybackIssuerKit is bound to the
+  # ticker + program at construction (see simulation.scenario.build_scenario).
+  # Stylized: a negotiated brokerage rate below the statutory cap, and design
+  # choices for capital, limits, cadence and universe (sources document, 10.2).
+  issuer:
+    description: "Listed company executing its own share-buyback program"
+    fee_tier:
+      brokerage_rate: 0.0080 # 0.80% brokerage on buyback executions
+    capital_range:
+      min_fmu: 100000000 # 100M FMU (buyback budget; build_scenario sizes per program)
+      typical_fmu: 2000000000 # 2B FMU
+    position_limits:
+      max_position_pct: 1.0 # Concentrates entirely in its own ticker (treasury)
+      max_sector_pct: 1.0 # No sector cap (single-name issuer)
+    trading_behavior:
+      rebalancing_frequency_days: 1 # Acts each eligible trading day in the window
+      avg_holding_period_days: 9999 # Treasury held (not resold)
+      risk_tolerance: "low"
+      trading_style: "buyback_issuer" # BuybackIssuerKit (bound to ticker + program)
+    typical_universe:
+      tier_preference: [] # Trades only its own ticker, set at construction
+      max_stocks: 1
+    compliance:
+      can_market_make: false
+      can_short_sell: false # Issuer only buys its own shares into treasury
+
+# =============================================================================
+# Roster presets (named participant mixes for build_roster)
+# =============================================================================
+roster_presets:
+  # Scenario 1: Retail vs Institutional (Simple)
+  retail_vs_institutional:
+    agents:
+      - type: retail
+        count: 3
+        capital_per_agent_fmu: 1000000 # 1M FMU each
+      - type: institutional
+        count: 2
+        capital_per_agent_fmu: 500000000 # 500M FMU each
+    description: "Test impact of institutional dominance on retail outcomes"
+
+  # Scenario 2: Full Market Ecosystem (Complex)
+  full_ecosystem:
+    agents:
+      - type: retail
+        count: 5
+        capital_per_agent_fmu: 500000
+      - type: hnwi
+        count: 2
+        capital_per_agent_fmu: 20000000
+      - type: institutional
+        count: 2
+        capital_per_agent_fmu: 1000000000
+      - type: fund_manager
+        count: 2
+        capital_per_agent_fmu: 5000000000
+      - type: market_maker
+        count: 1
+        capital_per_agent_fmu: 5000000000
+      - type: foreign_investor
+        count: 1
+        capital_per_agent_fmu: 3000000000
+    description: "Realistic multi-agent market with all participant types"
+
+  # Scenario 3: Fund Manager Competition
+  fund_manager_competition:
+    agents:
+      - type: fund_manager
+        count: 5
+        capital_per_agent_fmu: 5000000000
+    description: "Competitive fund management (benchmark-relative performance)"
+
+  # Scenario 4: Market Maker + Takers
+  market_maker_ecosystem:
+    agents:
+      - type: market_maker
+        count: 2
+        capital_per_agent_fmu: 5000000000
+      - type: institutional
+        count: 3
+        capital_per_agent_fmu: 1000000000
+      - type: fund_manager
+        count: 2
+        capital_per_agent_fmu: 3000000000
+    description: "Market making dynamics with institutional flow"

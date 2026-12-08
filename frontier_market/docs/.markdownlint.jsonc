@@ -1,0 +1,19 @@
+// markdownlint settings for docs/. They repeat the repository-wide settings and relax
+// four rules for the technical reference, whose layout serves its PDF build (pandoc and
+// tectonic; see README.md), and for the citation anchors of MARKET_DESIGN.md and
+// INSTITUTIONAL_DESIGN_SOURCES.md.
+{
+  "MD013": false,
+  "MD024": { "siblings_only": true },
+  // Parts I-VI, References and Appendices are top-level headings by design.
+  "MD025": false,
+  // <br> may break a line in a table cell; MARKET_DESIGN.md and
+  // INSTITUTIONAL_DESIGN_SOURCES.md anchor their references with <a name="ref-...">, the
+  // form GitHub renders as a link target.
+  "MD033": { "allowed_elements": ["br", "a"] },
+  // The era-matrix captions are bold lines, not headings.
+  "MD036": false,
+  // Citation anchors are pandoc spans ([]{#ref-nash1950}), which markdownlint does not
+  // read; tests/test_technical_reference_is_current.py checks those links instead.
+  "MD051": { "ignored_pattern": "^#?ref-[a-z]+[0-9]{4}$" }
+}

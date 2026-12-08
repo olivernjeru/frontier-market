@@ -1,0 +1,366 @@
+# ============================================================
+# Frontier Market Exchange (FME): listed securities registry
+# ============================================================
+# A synthetic universe. Every value below is the output of
+# frontier_market.synthetic.securities.synthetic_registry(n=36, seed=0):
+# tickers, names, ISINs (prefix ZZ, an ISO 3166-1 user-assigned code
+# that no country holds, with valid check digits), sectors, segments,
+# outstanding shares and reference prices are seeded random draws, and
+# each index takes the largest securities by market capitalization.
+# None of it describes a real company.
+# core/tests/test_securities_registry.py checks that this file is still
+# that function's output.
+#
+# Fields:
+#   ticker:             FME trading symbol (4-letter synthetic)
+#   name:               synthetic registered company name
+#   isin:               synthetic ISIN
+#   segment:            MAIN_UNRESTRICTED | MAIN_RESTRICTED |
+#                       GROWTH_UNRESTRICTED | GROWTH_RESTRICTED
+#   sector:             FME sector classification
+#   outstanding_shares: total issued shares
+#   reference_price:    reference price in FMU
+#   status:             active | suspended
+# ============================================================
+
+securities:
+- ticker: NYAH
+  name: Vehicles 01 Co Ltd
+  isin: ZZXJ233KXL46
+  segment: MAIN_UNRESTRICTED
+  sector: Automobiles & Accessories
+  outstanding_shares: 9714975859
+  reference_price: 35.27
+  status: active
+- ticker: MUKO
+  name: Investments 01 Limited
+  isin: ZZABP45TTIX1
+  segment: MAIN_RESTRICTED
+  sector: Investment
+  outstanding_shares: 1686389960
+  reference_price: 133.36
+  status: active
+- ticker: KAZI
+  name: Savings 01 PLC
+  isin: ZZWK2YAKOK60
+  segment: MAIN_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 1028209717
+  reference_price: 10.82
+  status: active
+- ticker: NDOV
+  name: Cement 01 PLC
+  isin: ZZ46Y4CZZBI2
+  segment: MAIN_UNRESTRICTED
+  sector: Construction & Allied
+  outstanding_shares: 512715318
+  reference_price: 99.13
+  status: active
+- ticker: GAZE
+  name: Trading 01 Limited
+  isin: ZZBVFH4W1M67
+  segment: MAIN_RESTRICTED
+  sector: Commercial & Services
+  outstanding_shares: 257305773
+  reference_price: 23.47
+  status: active
+- ticker: KETI
+  name: Power 01 Limited
+  isin: ZZSP5DAJSO23
+  segment: MAIN_UNRESTRICTED
+  sector: Energy & Petroleum
+  outstanding_shares: 228407400
+  reference_price: 23.4
+  status: active
+- ticker: RUKA
+  name: Farms 01 PLC
+  isin: ZZ2CYK50ACG1
+  segment: MAIN_UNRESTRICTED
+  sector: Agricultural
+  outstanding_shares: 216586148
+  reference_price: 281.75
+  status: active
+- ticker: FURA
+  name: Services 01 PLC
+  isin: ZZ45GEQSW6T7
+  segment: MAIN_UNRESTRICTED
+  sector: Commercial & Services
+  outstanding_shares: 169096231
+  reference_price: 37.91
+  status: active
+- ticker: MAPA
+  name: Securities 01 Limited
+  isin: ZZA8STNUGV42
+  segment: MAIN_UNRESTRICTED
+  sector: Investment Services
+  outstanding_shares: 156835006
+  reference_price: 30.1
+  status: active
+- ticker: KINA
+  name: Reinsurance 01 Ltd
+  isin: ZZOC54MFJCO1
+  segment: MAIN_UNRESTRICTED
+  sector: Insurance
+  outstanding_shares: 153492333
+  reference_price: 73.24
+  status: active
+- ticker: RYNO
+  name: Life 01 Ltd
+  isin: ZZG2D8QM6S96
+  segment: MAIN_UNRESTRICTED
+  sector: Insurance
+  outstanding_shares: 145497167
+  reference_price: 115.72
+  status: active
+- ticker: OEWA
+  name: Holdings 01 Ltd
+  isin: ZZNTI29SXJK4
+  segment: MAIN_UNRESTRICTED
+  sector: Commercial & Services
+  outstanding_shares: 133211963
+  reference_price: 30.52
+  status: active
+- ticker: EMBU
+  name: Microfinance 01 Ltd
+  isin: ZZGWCJEG1RH8
+  segment: MAIN_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 110886849
+  reference_price: 62.23
+  status: active
+- ticker: ILMI
+  name: Savings 02 PLC
+  isin: ZZ4WMPON8E28
+  segment: MAIN_RESTRICTED
+  sector: Banking
+  outstanding_shares: 103816405
+  reference_price: 10.31
+  status: active
+- ticker: NAYR
+  name: Insurance 01 Ltd
+  isin: ZZ1DHIV3OK39
+  segment: MAIN_UNRESTRICTED
+  sector: Insurance
+  outstanding_shares: 66742765
+  reference_price: 20.73
+  status: active
+- ticker: PALM
+  name: Networks 01 Ltd
+  isin: ZZ9XSZ20H0P5
+  segment: MAIN_UNRESTRICTED
+  sector: Telecommunication & Technology
+  outstanding_shares: 63279489
+  reference_price: 19.1
+  status: active
+- ticker: MERA
+  name: REIT 01 Co Ltd
+  isin: ZZ9D17MNSLN1
+  segment: MAIN_UNRESTRICTED
+  sector: Real Estate Investment Trust
+  outstanding_shares: 61716459
+  reference_price: 6.82
+  status: active
+- ticker: KOMA
+  name: Builders 01 Ltd
+  isin: ZZ4VNXDR3979
+  segment: MAIN_UNRESTRICTED
+  sector: Construction & Allied
+  outstanding_shares: 57046011
+  reference_price: 5.57
+  status: active
+- ticker: PWAN
+  name: Capital 01 Ltd
+  isin: ZZFBJZ76S830
+  segment: MAIN_UNRESTRICTED
+  sector: Investment
+  outstanding_shares: 56747332
+  reference_price: 4.86
+  status: active
+- ticker: JIRA
+  name: Industries 01 Limited
+  isin: ZZZB783N1ZT4
+  segment: GROWTH_UNRESTRICTED
+  sector: Manufacturing & Allied
+  outstanding_shares: 46440763
+  reference_price: 24.03
+  status: active
+- ticker: NJUR
+  name: Petroleum 01 PLC
+  isin: ZZ0D1ZJKDK13
+  segment: GROWTH_UNRESTRICTED
+  sector: Energy & Petroleum
+  outstanding_shares: 44405706
+  reference_price: 25.93
+  status: active
+- ticker: JUMA
+  name: Commercial Bank 01 Limited
+  isin: ZZ7L4H4HEKX2
+  segment: GROWTH_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 36678686
+  reference_price: 21.87
+  status: active
+- ticker: OLIV
+  name: Power 02 Ltd
+  isin: ZZ58HXNZ5H74
+  segment: GROWTH_UNRESTRICTED
+  sector: Energy & Petroleum
+  outstanding_shares: 34246518
+  reference_price: 34.24
+  status: active
+- ticker: KATU
+  name: Commercial Bank 02 PLC
+  isin: ZZKTQG96PZH5
+  segment: GROWTH_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 33187050
+  reference_price: 6.8
+  status: active
+- ticker: HABA
+  name: Commercial Bank 03 Co Ltd
+  isin: ZZY25GFCWAW2
+  segment: GROWTH_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 27325881
+  reference_price: 28.86
+  status: active
+- ticker: RIRA
+  name: Farms 02 PLC
+  isin: ZZAGB76XDBT4
+  segment: GROWTH_RESTRICTED
+  sector: Agricultural
+  outstanding_shares: 23342669
+  reference_price: 41.6
+  status: active
+- ticker: SIRA
+  name: Mills 01 PLC
+  isin: ZZ5NYF2CHWQ6
+  segment: GROWTH_UNRESTRICTED
+  sector: Manufacturing & Allied
+  outstanding_shares: 22975177
+  reference_price: 75.08
+  status: active
+- ticker: NJOR
+  name: Holdings 02 Co Ltd
+  isin: ZZZIVH33DAE3
+  segment: GROWTH_UNRESTRICTED
+  sector: Investment
+  outstanding_shares: 19175447
+  reference_price: 11.94
+  status: active
+- ticker: FERN
+  name: Mills 02 Limited
+  isin: ZZKXGSK7K0D8
+  segment: GROWTH_UNRESTRICTED
+  sector: Manufacturing & Allied
+  outstanding_shares: 18780456
+  reference_price: 19.96
+  status: active
+- ticker: SAFI
+  name: Mills 03 Ltd
+  isin: ZZU0ATVC89L9
+  segment: GROWTH_UNRESTRICTED
+  sector: Manufacturing & Allied
+  outstanding_shares: 16955152
+  reference_price: 3.16
+  status: active
+- ticker: RAFA
+  name: Plantations 01 Limited
+  isin: ZZWNFQJ8XOE0
+  segment: GROWTH_UNRESTRICTED
+  sector: Agricultural
+  outstanding_shares: 12205685
+  reference_price: 17.71
+  status: active
+- ticker: MARA
+  name: Networks 02 PLC
+  isin: ZZY6OJ73IX25
+  segment: GROWTH_RESTRICTED
+  sector: Telecommunication & Technology
+  outstanding_shares: 8400134
+  reference_price: 3.16
+  status: active
+- ticker: NYKO
+  name: Reinsurance 02 PLC
+  isin: ZZUQU8542NO6
+  segment: GROWTH_UNRESTRICTED
+  sector: Insurance
+  outstanding_shares: 6429936
+  reference_price: 6.17
+  status: active
+- ticker: NJEM
+  name: Trading 02 Limited
+  isin: ZZ93JN7Q25A4
+  segment: GROWTH_UNRESTRICTED
+  sector: Commercial & Services
+  outstanding_shares: 4933747
+  reference_price: 112.4
+  status: active
+- ticker: RUFI
+  name: Bank 01 Limited
+  isin: ZZZP1Q2JWCR1
+  segment: GROWTH_UNRESTRICTED
+  sector: Banking
+  outstanding_shares: 1000000
+  reference_price: 3.16
+  status: active
+- ticker: UKUM
+  name: Reinsurance 03 Limited
+  isin: ZZU4873QS8I1
+  segment: GROWTH_UNRESTRICTED
+  sector: Insurance
+  outstanding_shares: 1000000
+  reference_price: 79.3
+  status: active
+index_constituents:
+  fme_20_core:
+    description: FME Index 20 constituents (geometric equal-weighted)
+    tickers:
+    - NYAH
+    - MUKO
+    - RUKA
+    - NDOV
+    - RYNO
+    - KINA
+    - KAZI
+    - EMBU
+    - FURA
+    - GAZE
+    - KETI
+    - MAPA
+    - OEWA
+    - SIRA
+    - NAYR
+    - PALM
+    - OLIV
+    - NJUR
+    - JIRA
+    - ILMI
+  fme_25_core:
+    description: FME Index 25 constituents (free-float market-cap weighted, 10% cap)
+    tickers:
+    - NYAH
+    - MUKO
+    - RUKA
+    - NDOV
+    - RYNO
+    - KINA
+    - KAZI
+    - EMBU
+    - FURA
+    - GAZE
+    - KETI
+    - MAPA
+    - OEWA
+    - SIRA
+    - NAYR
+    - PALM
+    - OLIV
+    - NJUR
+    - JIRA
+    - ILMI
+    - RIRA
+    - JUMA
+    - HABA
+    - NJEM
+    - MERA

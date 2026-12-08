@@ -1,0 +1,53 @@
+# =============================================================================
+# FME Friction Knobs - single editable surface
+# =============================================================================
+# Edit these to change what trading costs / how it impacts prices on the FME.
+#
+# Not here (by design, but cataloged in ../README.md):
+#   - Brokerage / levies / VAT / rebates -> config/market_data/fees.yaml
+#     (timeline-aware; loaded by frictions/fees.py FeeEngine)
+#   - Tick sizes, price limits, board lots, halts -> core/regulatory/*
+#     (deeply coupled to the timeline engine)
+#
+# The values below are stylized: spreads and impact widen as liquidity falls,
+# but no published study of this market gives either by liquidity tier at
+# this granularity (sources document, section 10.3). Keep keys exactly as
+# written.
+
+spread:
+  # Bid-ask spread width in ticks per liquidity tier: stylized, doubling per
+  # tier.
+  # Read by frictions/bid_ask_spread.py (SPREAD_TICK_MULTIPLIERS).
+  # Keys are LiquidityTier enum values.
+  tick_multipliers:
+    tier_1: 1     # highly liquid - tight spread
+    tier_2: 2
+    tier_3: 4
+    tier_4: 8
+    tier_5: 16    # highly illiquid - wide spread
+
+market_impact:
+  # Read by frictions/market_impact.py. Keys are the full liquidity-tier labels.
+
+  # Maximum impact per tier (fraction of price), stylized. MarketSimulation
+  # narrows ExecutionConfig.max_impact with it when the run has a tier map
+  # (build_scenario(tier_map=True)).
+  max_impact_caps:
+    TIER_1_HIGHLY_LIQUID: 0.08    # 8% max
+    TIER_2_LIQUID: 0.12           # 12% max
+    TIER_3_MODERATE: 0.18         # 18% max
+    TIER_4_ILLIQUID: 0.25         # 25% max
+    TIER_5_HIGHLY_ILLIQUID: 0.35  # 35% max
+
+settlement:
+  # Research override for the T+N settlement cycle, not a catalog entry.
+  #
+  # null (the default) => use the era table, which is the authority:
+  #   core/regulatory/era_profile.py settlement_cycle_for_date
+  #   T+14 pre-1954 / T+7 from 1954 / T+5 from 2000-08-01 / T+4 from
+  #   2004-11-10 / T+3 from 2011-07-04.
+  # An integer here overrides the era for every participant in the run. That is
+  # what a settlement-cycle study wants (sweep T+3 / T+2 / T+1 / T+0) and it is
+  # wrong for anything else, so leave it null unless you mean it. The buy-in
+  # trigger time is not set here: it lives on BuyInProcessor.buyin_trigger_time.
+  cycle_days: null

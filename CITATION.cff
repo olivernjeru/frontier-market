@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "frontier_market: a simulator of the fictional Frontier Market Exchange"
+version: "0.1.0"
+date-released: "2026-12-08"
+license: Apache-2.0
+repository-code: "https://github.com/olivernjeru/frontier-market"
+url: "https://github.com/olivernjeru/frontier-market"
+authors:
+  - family-names: Njeru
+    given-names: Oliver
+    orcid: "https://orcid.org/0009-0008-6611-3813"
+abstract: >-
+  A deterministic, era-aware simulator of a fictional frontier stock exchange,
+  the Frontier Market Exchange (FME). It generates synthetic securities, prices,
+  macroeconomy, news and corporate actions; runs heterogeneous participants
+  against them under regulatory and cost frictions; and enforces exchange rules
+  across ten regulatory eras, from an over-the-counter dealer market to a
+  continuous limit order book. All data are synthetic.
+keywords:
+  - market microstructure
+  - agent-based simulation
+  - frontier markets
+  - exchange design
+  - synthetic data

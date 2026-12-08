@@ -1,0 +1,50 @@
+frontier_market: a simulator of the Frontier Market Exchange (FME)
+Copyright 2026 Oliver Njeru
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+--------------------------------------------------------------------------
+SIMULATED ENVIRONMENT -- INTENDED USE
+--------------------------------------------------------------------------
+
+All data are synthetic and generated from seeds. No real, licensed or
+proprietary market data is included. The exchange modeled (the Frontier
+Market Exchange, FME) and its currency (the Frontier Market Unit, FMU) are
+fictional and do not represent any existing venue, security, issuer or
+participant.
+
+This software connects to no market and cannot place, route or execute a
+real order or effect a real trade.
+
+Nothing in it or its output is investment, financial, trading, legal or tax
+advice, and no such advice is offered or implied. The author holds no
+license or authority to give it and does not do so.
+
+It is released for research and teaching.
+
+A request from me, the author. The license lets anyone use this software
+for any purpose, and I cannot enforce what follows, but I ask it all the
+same: use frontier_market, and anything you build from it, ethically and
+for the good of people. Use it to learn, to teach and to make markets fairer
+and safer; never to deceive, to manipulate a market, to evade the rules that
+protect investors, or to harm anyone. -- Oliver Njeru
+
+Simulated output should never be presented as real market data, and the
+software should never be used unlawfully. Whoever runs, modifies or
+redistributes it does so at their own risk and bears full responsibility
+for their own actions and their consequences.
+
+These requests describe intended use. They are not a license and add no
+condition to one: the Apache License, Version 2.0, in LICENSE is the sole
+and complete statement of the legal grant, and it places no restriction on
+the field of use.

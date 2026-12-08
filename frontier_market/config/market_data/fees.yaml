@@ -1,0 +1,378 @@
+# FME Equities Trading Fees - Comprehensive Regulatory Structure
+# All rates are percentages of consideration unless stated.
+#
+# Rule sources (the sources document cites them all):
+# - Before 19 July 2002: the exchange's own commission scales of 1954, 1966, 1989
+#   and 1995. Before 1954 there was no exchange, and the 1954 scale stands in
+#   (stylized). Compensation levies from July 1995, and the regulator's
+#   transaction fee from July 1997 at its 2002 rate (stylized).
+# - From 19 July 2002: the statutory schedule and its dated amendments, each
+#   checked against the official text. The 2025 schedule keeps the 2016 values.
+# - Stamp duty on transfers and on contract notes, and VAT on brokerage, follow
+#   their own dated tables.
+# - FME Day Trading Operational Guidelines: rebate structures and conditional rates
+# Effective dates are the effective_from keys below.
+# The schedule follows the statutory schedules cited in the sources document
+# (docs/INSTITUTIONAL_DESIGN_SOURCES.md, section 5).
+
+fme_equities_trading_fees:
+  # ====================================================================
+  # Secondary-market trading costs (investor side)
+  # ====================================================================
+  # These are the core transaction fees for equity trading simulation
+
+  # Stamp duty on share transfers, paid by the buyer (the transferee) while
+  # it applied. The rate before December 1967 is not known (stylized at 1 %).
+  # The rate later doubled to 1 %, as the contract-note amounts did. The date
+  # is not known: both rise on 14 June 1985, the first amendment of the
+  # schedule after the 1982 text that shows 0.5 % (stylized). Transfers of
+  # listed shares are exempt from 7 June 1990.
+  stamp_duty_on_transfers:
+    - effective_from: 1920-01-01
+      effective_to: 1967-11-30
+      rate: 0.01
+      status: stylized
+    - effective_from: 1967-12-01
+      effective_to: 1985-06-13
+      rate: 0.005
+    - effective_from: 1985-06-14
+      effective_to: 1990-06-06
+      rate: 0.01
+      status: stylized
+    - effective_from: 1990-06-07
+      effective_to: null
+      rate: 0.0
+
+  # Stamp duty on the broker's contract note, which each side receives and
+  # pays: duty_fmu up to up_to_fmu of trade value, then further_duty_fmu for
+  # every further per_further_fmu or part of it. The listed-share exemption
+  # does not cover it. The amounts before 1982 and the date they rose are
+  # not known (stylized: the 1982 amounts from 1958, the present amounts from
+  # the schedule amendment of 14 June 1985, with the transfer rate above).
+  contract_note_duty:
+    - effective_from: 1920-01-01
+      effective_to: 1957-12-31
+      bands: []
+    - effective_from: 1958-01-01
+      effective_to: 1985-06-13
+      bands:
+        - {up_to_fmu: 2000, duty_fmu: 0.5}
+        - {up_to_fmu: 10000, duty_fmu: 1.0}
+      per_further_fmu: 10000
+      further_duty_fmu: 1.0
+      status: stylized
+    - effective_from: 1985-06-14
+      effective_to: null
+      bands:
+        - {up_to_fmu: 2000, duty_fmu: 1.0}
+        - {up_to_fmu: 10000, duty_fmu: 2.0}
+      per_further_fmu: 10000
+      further_duty_fmu: 2.0
+
+  # VAT on brokerage. There was no VAT before 1990, and stock-exchange
+  # brokerage is an exempt service except while the exemption was removed.
+  # Then it paid the standard rate: 14 % to 31 December 2020, 16 % after.
+  vat_on_brokerage:
+    - effective_from: 1920-01-01
+      effective_to: 2020-04-24
+      rate: 0.0
+    - effective_from: 2020-04-25
+      effective_to: 2020-12-31
+      rate: 0.14
+    - effective_from: 2021-01-01
+      effective_to: 2021-12-15
+      rate: 0.16
+    - effective_from: 2021-12-16
+      effective_to: null
+      rate: 0.0
+
+  shares_transaction_fees:
+    # Standard secondary market trading rates (non-day trading)
+    standard_rates:
+      # The exchange's fixed commission scales. Every seat pays the scale: there
+      # is no negotiated discount. Per-share bands apply below a share price of
+      # 20 FMU (price_below is exclusive); at 20 FMU and above, rate_above of the
+      # consideration. minimum_fmu is the least commission on a trade worth at
+      # least from_fmu; below the first from_fmu the scale sets none.
+      - effective_from: 1920-01-01
+        effective_to: 1965-12-31
+        regulatory_period: "Exchange commission scale (1954 rules)"
+        source: "Exchange rules of 1954; before 1954 the same scale is stylized"
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            per_share_bands:
+              - {price_below: 1.5, per_share: 0.10}
+              - {price_below: 2.5, per_share: 0.15}
+              - {price_below: 5.0, per_share: 0.20}
+              - {price_below: 7.5, per_share: 0.25}
+              - {price_below: 10.0, per_share: 0.30}
+              - {price_below: 15.0, per_share: 0.35}
+              - {price_below: 20.0, per_share: 0.40}
+            rate_above: 0.02
+            minimum:
+              - {from_fmu: 200, minimum_fmu: 40}
+              - {from_fmu: 600, minimum_fmu: 60}
+      - effective_from: 1966-01-01
+        effective_to: 1988-12-31
+        regulatory_period: "Exchange commission scale (1966 rules)"
+        source: "Exchange rules of 1966"
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            per_share_bands:
+              - {price_below: 1.0, per_share: 0.03}
+              - {price_below: 2.5, per_share: 0.05}
+              - {price_below: 5.0, per_share: 0.10}
+              - {price_below: 7.5, per_share: 0.15}
+              - {price_below: 10.0, per_share: 0.20}
+              - {price_below: 15.0, per_share: 0.25}
+              - {price_below: 20.0, per_share: 0.30}
+            rate_above: 0.015
+            minimum:
+              - {from_fmu: 200, minimum_fmu: 20}
+              - {from_fmu: 600, minimum_fmu: 40}
+      - effective_from: 1989-01-01
+        effective_to: 1994-12-31
+        regulatory_period: "Exchange commission scale (1989 rules)"
+        source: "Exchange rules of 1989"
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            per_share_bands:
+              - {price_below: 1.5, per_share: 0.15}
+              - {price_below: 2.5, per_share: 0.20}
+              - {price_below: 5.0, per_share: 0.25}
+              - {price_below: 7.5, per_share: 0.30}
+              - {price_below: 10.0, per_share: 0.35}
+              - {price_below: 15.0, per_share: 0.45}
+              - {price_below: 20.0, per_share: 0.55}
+            rate_above: 0.025
+            minimum:
+              - {from_fmu: 100, minimum_fmu: 100}
+      - effective_from: 1995-01-01
+        effective_to: 1995-06-30
+        regulatory_period: "Exchange commission scale (1995 rules)"
+        source: "Exchange rules of 1995"
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            # Marginal tiers of the consideration.
+            value_tiers:
+              - {up_to_fmu: 10000000, rate: 0.017}
+              - {up_to_fmu: 50000000, rate: 0.015}
+              - {rate: 0.008}
+            minimum:
+              - {from_fmu: 0, minimum_fmu: 100}
+      # From July 1995 buyers and sellers each pay two compensation levies of
+      # 0.01 %: the exchange's (its start date is not known; dated with the
+      # investor compensation fund) and the investor compensation fund's.
+      - effective_from: 1995-07-01
+        effective_to: 1997-06-30
+        regulatory_period: "Exchange commission scale (1995 rules), compensation levies"
+        source: "Exchange rules of 1995; compensation levies of July 1995"
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            # Marginal tiers of the consideration.
+            value_tiers:
+              - {up_to_fmu: 10000000, rate: 0.017}
+              - {up_to_fmu: 50000000, rate: 0.015}
+              - {rate: 0.008}
+            minimum:
+              - {from_fmu: 0, minimum_fmu: 100}
+          statutory_fees:
+            fme_compensation_fund_fee: 0.0001 # 0.01% exchange compensation levy
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% of the consideration
+      # From July 1997 the regulator also charges each buyer and seller a fee on
+      # the consideration. Its rate before 19 July 2002 is not known: the 0.14 %
+      # of the fee structure in force from that date stands in (stylized).
+      - effective_from: 1997-07-01
+        effective_to: 2002-07-18
+        regulatory_period: "Exchange commission scale (1995 rules), compensation levies, regulator's transaction fee"
+        source: "Exchange rules of 1995; compensation levies of July 1995; the regulator's fee structure of July 1997, at its 2002 rate"
+        status: stylized
+        components:
+          commission_regime: exchange_scale
+          commission_scale:
+            # Marginal tiers of the consideration.
+            value_tiers:
+              - {up_to_fmu: 10000000, rate: 0.017}
+              - {up_to_fmu: 50000000, rate: 0.015}
+              - {rate: 0.008}
+            minimum:
+              - {from_fmu: 0, minimum_fmu: 100}
+          statutory_fees:
+            cmr_transaction_fee: 0.0014 # 0.14% CMR transaction fee (rate stylized)
+            fme_compensation_fund_fee: 0.0001 # 0.01% exchange compensation levy
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% of the consideration
+
+      # The statutory schedule from 19 July 2002: a cap on the commission, and
+      # the exchange's and the regulator's transaction fees on each buyer and
+      # seller. The two 0.01 % compensation fund fees of this schedule come out
+      # of the broker's commission and add nothing to the investor's cost, so
+      # they are not charged here.
+      - effective_from: 2002-07-19
+        effective_to: 2004-10-28
+        regulatory_period: "2002 statutory schedule"
+        source: "Statutory schedule of 19 July 2002"
+        components:
+          brokerage_max_tiered:
+            small_trades:
+              threshold_fmu: 100000
+              brokerage_max: 0.0180 # 1.80% net brokerage commission
+              total_investor_cost_estimate: 0.0208 # 2.08% maximum total cost
+            large_trades:
+              threshold_over_fmu: 100000
+              brokerage_max: 0.015 # Open to negotiation, maximum 1.5%
+              total_investor_cost_estimate: 0.0178 # 1.78% maximum total cost
+          statutory_fees:
+            cmr_transaction_fee: 0.0014 # 0.14% CMR transaction fee
+            fme_transaction_fee: 0.0014 # 0.14% FME transaction fee
+          odd_lots: # fewer shares than one board lot
+            max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
+            value_threshold_fmu: 3000
+            rate_above_threshold: 0.018 # the prescribed rate above the threshold
+            notes: "Excluding statutory fees"
+
+      # From 29 October 2004 the depository's transaction fee is added, the
+      # exchange's and the regulator's fees are 0.12 %, and the two 0.01 %
+      # compensation fund fees count in the investor's cost, as the printed
+      # totals of the 2016 schedule count them. Odd lots above the threshold
+      # pay 1.8 %, board lots 1.78 %.
+      - effective_from: 2004-10-29
+        effective_to: 2012-08-16
+        regulatory_period: "2004 statutory schedule"
+        source: "Statutory schedule of 29 October 2004"
+        components:
+          brokerage_max_tiered:
+            small_trades:
+              threshold_fmu: 100000
+              brokerage_max: 0.0178 # 1.78% net brokerage commission
+              total_investor_cost_estimate: 0.0210 # 2.10% maximum total cost
+            large_trades:
+              threshold_over_fmu: 100000
+              brokerage_max: 0.015 # Open to negotiation, maximum 1.5%
+              total_investor_cost_estimate: 0.0182 # 1.82% maximum total cost
+          statutory_fees:
+            cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
+            fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
+            fme_compensation_fund_fee: 0.0001 # 0.01% FME compensation fund fee
+            cdr_transaction_fee: 0.0006 # 0.06% CDR transaction fee
+          odd_lots: # fewer shares than one board lot
+            max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
+            value_threshold_fmu: 3000
+            rate_above_threshold: 0.018 # the prescribed rate above the threshold
+            notes: "Excluding statutory fees"
+
+      # From 17 August 2012 the exchange's 0.01 % compensation fund fee becomes
+      # the depository's guarantee fund fee; every rate is unchanged.
+      - effective_from: 2012-08-17
+        effective_to: 2016-03-10
+        regulatory_period: "2012 statutory schedule"
+        source: "Statutory schedule of 29 October 2004, as amended on 17 August 2012"
+        components:
+          brokerage_max_tiered:
+            small_trades:
+              threshold_fmu: 100000
+              brokerage_max: 0.0178 # 1.78% net brokerage commission
+              total_investor_cost_estimate: 0.0210 # 2.10% maximum total cost
+            large_trades:
+              threshold_over_fmu: 100000
+              brokerage_max: 0.015 # Open to negotiation, maximum 1.5%
+              total_investor_cost_estimate: 0.0182 # 1.82% maximum total cost
+          statutory_fees:
+            cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
+            fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
+            cdr_transaction_fee: 0.0006 # 0.06% CDR transaction fee
+            cdr_guarantee_fund_fee: 0.0001 # 0.01% CDR guarantee fund fee
+          odd_lots: # fewer shares than one board lot
+            max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
+            value_threshold_fmu: 3000
+            rate_above_threshold: 0.018 # the prescribed rate above the threshold
+            notes: "Excluding statutory fees"
+
+      - effective_from: 2016-03-11
+        effective_to: 2025-12-10
+        regulatory_period: "2016 statutory schedule"
+        source: "Statutory schedule of 11 March 2016"
+        components:
+          brokerage_max_tiered:
+            small_trades:
+              threshold_fmu: 100000
+              brokerage_max: 0.0176 # 1.76% net brokerage commission
+              total_investor_cost_estimate: 0.0210 # 2.10% maximum total cost
+            large_trades:
+              threshold_over_fmu: 100000
+              brokerage_max: 0.0136 # Open to negotiation, subject to maximum 1.36%
+              total_investor_cost_estimate: 0.0170 # 1.70% maximum total cost
+          statutory_fees:
+            cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
+            fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
+            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee (confirmed per FME Day Trading Guidelines)
+            cdr_guarantee_fund_fee: 0.0001 # 0.01% CDR guarantee fund fee
+          odd_lots: # fewer shares than one board lot
+            max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
+            value_threshold_fmu: 3000
+            rate_above_threshold: 0.0176 # the prescribed rate above the threshold
+            notes: "Excluding statutory fees"
+
+      # The 2025 schedule. Two of its printed cells (a depository fee of
+      # 0.12 %, a 1.5 % large-trade cap) disagree with its printed totals
+      # (2.10 %, 1.70 %), which these values match; the sources document
+      # records both.
+      - effective_from: 2025-12-11
+        effective_to: null
+        regulatory_period: "2025 statutory schedule"
+        source: "Statutory schedule of 11 December 2025"
+        components:
+          brokerage_max_tiered:
+            small_trades:
+              threshold_fmu: 100000
+              brokerage_max: 0.0176 # 1.76% net brokerage commission
+              total_investor_cost_estimate: 0.0210 # 2.10% maximum total cost
+            large_trades:
+              threshold_over_fmu: 100000
+              brokerage_max: 0.0136 # Open to negotiation, subject to maximum 1.36%
+              total_investor_cost_estimate: 0.0170 # 1.70% maximum total cost
+          statutory_fees:
+            cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
+            cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
+            fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
+            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee (confirmed per FME Day Trading Guidelines)
+            cdr_guarantee_fund_fee: 0.0001 # 0.01% CDR guarantee fund fee
+          odd_lots: # fewer shares than one board lot
+            max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
+            value_threshold_fmu: 3000
+            rate_above_threshold: 0.0176 # the prescribed rate above the threshold
+            notes: "Excluding statutory fees"
+
+    # Day trading rates (conditional application for same-day offsetting trades)
+    day_trading_rates:
+      definition: "Buying and selling or selling and buying of shares of the same security on the same account on the same day"
+      rebate_eligibility: "Any offsetting trades within the trading session will attract a day trading rebate"
+
+      periods:
+        - effective_from: 2017-03-27 # Approximate introduction of day trading guidelines
+          effective_to: null
+          regulatory_period: "FME Day Trading Guidelines"
+          source: "FME Day Trading Operational Guidelines, regarding applicable rebates"
+          components:
+            rebated_statutory_fees:
+              fme_transaction_levy:
+                base_rate: 0.0012 # 0.12% base rate
+                rebate_percentage: 0.05 # 5% rebate
+                chargeable_levy_after_rebate: 0.00114 # 0.114% effective rate
+              cmr_transaction_levy:
+                base_rate: 0.0012 # 0.12% base rate
+                rebate_percentage: 0.00 # 0% rebate
+                chargeable_levy_after_rebate: 0.0012 # 0.12% effective rate
+              cdr_transaction_levy:
+                base_rate: 0.0008 # 0.08% base rate
+                rebate_percentage: 0.00 # 0% rebate
+                chargeable_levy_after_rebate: 0.0008 # 0.08% effective rate
+            # Brokerage commissions apply standard rates for day trading
+            brokerage_rates: "Apply standard_rates brokerage structure"

@@ -1,0 +1,1308 @@
+<mxfile host="drawio" version="24.0.0" type="device">
+  <diagram id="pkg" name="1. Package architecture">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkg_title" value="Package architecture" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_sub" value="frontier_market version 0.1.0. Each box is a subpackage with its module count and what it imports. Every import points down the page." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="fm" value="&lt;b&gt;frontier_market/&lt;/b&gt; — the simulator (167 modules)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="40" y="100" width="1140" height="790" as="geometry" />
+        </mxCell>
+        <mxCell id="in_ex" value="&lt;b&gt;build_exchange_session()&lt;/b&gt; · &lt;b&gt;Simulator&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="90" y="140" width="330" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="in_sc" value="&lt;b&gt;build_scenario()&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="450" y="140" width="330" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sim" value="&lt;b&gt;simulation/&lt;/b&gt; (15) — the daily research loop&lt;br&gt;&lt;font color='#333333'&gt;build_scenario · MarketSimulation · replay · snapshot · backtest · provenance&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: participants, synthetic, frictions, risk, core, infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="450" y="210" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="parts" value="&lt;b&gt;participants/&lt;/b&gt; (29) — seats and their accounts&lt;br&gt;&lt;font color='#333333'&gt;Account · Portfolio · ConstraintSet · 11 archetypes · 13 behaviors · kits&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: synthetic, frictions, core, infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="450" y="350" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="syn" value="&lt;b&gt;synthetic/&lt;/b&gt; (27) — the world generator&lt;br&gt;&lt;font color='#333333'&gt;prices · volumes · news · FX · macro · corporate actions · listings&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: core, infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="90" y="490" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="fric" value="&lt;b&gt;frictions/&lt;/b&gt; (6) — the costs of trading&lt;br&gt;&lt;font color='#333333'&gt;FeeEngine · bid-ask spread · market impact · maker-taker fees&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: core, engine, infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="450" y="490" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" value="&lt;b&gt;risk/&lt;/b&gt; (17) — the risk engine, opt-in in a run&lt;br&gt;&lt;font color='#333333'&gt;monitors · policy · freeze or market halt&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="810" y="490" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="viz" value="&lt;b&gt;viz/&lt;/b&gt; (2) — plots, optional&lt;br&gt;&lt;font color='#333333'&gt;prices · equity · market health · stylized facts · rules · trading cost&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: core, frictions, synthetic&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="810" y="210" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="&lt;b&gt;core/&lt;/b&gt; (62) — the exchange engine&lt;br&gt;&lt;font color='#333333'&gt;Simulator · order books · boards · era rules · settlement · lending · indices&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: infrastructure&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="90" y="630" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="eng" value="&lt;b&gt;engine/&lt;/b&gt; (3) + &lt;b&gt;config/&lt;/b&gt; (1) — configuration&lt;br&gt;&lt;font color='#333333'&gt;YAML loader · effective dates · the data files&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: none&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="450" y="630" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="infra" value="&lt;b&gt;infrastructure/&lt;/b&gt; (4) — shared services&lt;br&gt;&lt;font color='#333333'&gt;event store · settlement risk · exact float sums&lt;/font&gt;&lt;br&gt;&lt;font color='#555555'&gt;&lt;i&gt;imports: none&lt;/i&gt;&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="90" y="770" width="1050" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sc" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="in_sc" target="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ex" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="in_ex" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="62" y="160" />
+              <mxPoint x="62" y="689" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="side" value="&lt;b&gt;Read with this page&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1220" y="100" width="340" height="790" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;Two order paths, kept apart&lt;/b&gt;&lt;br&gt;Research loop: from 11 September 2006 seats trade against the price series, so a counterfactual replay is exact; before then a call or the dealer links them.&lt;br&gt;Exchange engine: seats trade with each other in order books." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="140" width="300" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;Determinism&lt;/b&gt;&lt;br&gt;Same seed and inputs, byte-identical output: synthetic/tests/test_reproducibility_all.py, simulation/tests/test_run_fingerprint.py" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="272" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;Provenance&lt;/b&gt;&lt;br&gt;Cite the version and the source fingerprint (simulation/provenance.py)." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="388" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;tests/&lt;/b&gt;&lt;br&gt;Cross-package checks, this diagram against the code included." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="474" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg" value="&lt;b&gt;Key&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="564" width="300" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="597" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t0" value="simulation/: the research loop" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="594" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="621" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t1" value="core/: the exchange engine" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="618" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="645" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t2" value="participants/" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="642" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="669" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t3" value="synthetic/: the world generator" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="666" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="693" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t4" value="frictions, risk, plots, configuration, infrastructure" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="690" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_s5" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="717" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_t5" value="entry point" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1290" y="714" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_lg_x0" value="arrow: where each path starts" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1252" y="738" width="278" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow" name="2. From seed to outputs">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="flow_title" value="From seed to outputs" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_sub" value="frontier_market version 0.1.0. What a run reads and what it writes. The top row is the research loop; the bottom row is the exchange engine, which builds no synthetic world." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="inp" value="&lt;b&gt;Inputs&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="40" y="100" width="260" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="inp_0" value="seed" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="56" y="144" width="228" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="inp_1" value="start date and number of days" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="56" y="202" width="228" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="inp_2" value="number of securities" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="56" y="260" width="228" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="inp_3" value="options: build_scenario's flags, most off by default" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="56" y="318" width="228" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="inp_4" value="the code: its version and source fingerprint" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="56" y="390" width="228" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="world" value="&lt;b&gt;SyntheticMarket.generate()&lt;/b&gt; · synthetic/" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="340" y="100" width="340" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="world_0" value="prices and volumes" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="144" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="world_1" value="securities: tickers, sectors, shares issued" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="202" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="world_2" value="indices: SYN-20, SYN-25, SYN-10" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="260" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="world_3" value="corporate actions and buyback programs" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="318" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="world_4" value="news, FX rates, policy rates" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="376" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="world_5" value="listings, delistings, no-trade days" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="356" y="434" width="308" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="run" value="&lt;b&gt;build_scenario()&lt;/b&gt; · simulation/" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="720" y="100" width="370" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="run_0" value="the tape: prices and volumes by trading day" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="736" y="144" width="338" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="run_1" value="a roster: seats by archetype, each a behavior with an Account" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="736" y="202" width="338" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="run_2" value="MarketSimulation: era rules, fees, frictions, the options chosen" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="736" y="270" width="338" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="run_3" value="run(): one step() per trading day (page 3)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="736" y="338" width="338" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="run_4" value="RunProvenance recorded with the run" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="736" y="396" width="338" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="&lt;b&gt;Outputs&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="100" width="430" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="out_0" value="RunResult: final equity, why the run ended, market health" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="144" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out_1" value="EventLog: orders, fills, opens and closes, under a run id from the seed" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="202" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out_2" value="snapshot() and restore(): pause, branch, resume" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="260" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out_3" value="RunProvenance: version, source fingerprint, configuration hash" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="318" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out_4" value="index_history, with live indices (opt-in)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="376" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="out_5" value="run_backtest(): metrics, turnover, fees" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="434" width="398" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="inp" target="world">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_world" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="world" target="run">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_run" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="run" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex1" value="&lt;b&gt;build_exchange_session()&lt;/b&gt;: a session date, securities and their prices, a seed" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="340" y="580" width="340" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ex2" value="&lt;b&gt;Simulator&lt;/b&gt; and &lt;b&gt;IntradaySession&lt;/b&gt;: order books, auctions, market makers and takers" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="720" y="580" width="370" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ex3" value="&lt;b&gt;ExchangeSessionReport&lt;/b&gt;: trades, closes, settlement summary, session statistics" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="580" width="430" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ex0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="inp" target="ex1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ex1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="ex1" target="ex2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ex2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="ex2" target="ex3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="det" value="&lt;b&gt;Determinism.&lt;/b&gt; The same seed and inputs give byte-identical outputs (synthetic/tests/test_reproducibility_all.py, simulation/tests/test_run_fingerprint.py). Cite the version and the source fingerprint with a result." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="700" width="1050" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg" value="&lt;b&gt;Key&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="700" width="430" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="733" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t0" value="inputs" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="730" width="370" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="757" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t1" value="the synthetic world" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="754" width="370" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="781" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t2" value="the research loop" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="778" width="370" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="805" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t3" value="the exchange engine" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="802" width="370" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="829" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t4" value="outputs" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="826" width="370" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_s5" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1142" y="853" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_lg_t5" value="dashed border: opt-in, off by default" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="850" width="370" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="day" name="3. One trading day">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="day_title" value="One trading day: MarketSimulation.step()" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="day_sub" value="frontier_market version 0.1.0. The order of MarketSimulation._step_body (simulation/loop.py). Inside act(), a seat's behavior decides, then order entry shapes the order, then its limits are checked." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="&lt;b&gt;Before the session&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="106" width="350" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="Era rules for the date (era-aware runs)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="176" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Injected events; a market closure skips the trading round" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="242" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="Corporate actions paid: dividends net of withholding tax, rights, splits" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="308" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="Open orders canceled before an ex-date (the 'cancel' policy)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="374" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="Index maintenance before the session" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="440" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="Interest on idle cash" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="506" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b5" target="b6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="What falls due settles; each seat's fee engine is set for the date" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="572" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b6" target="b7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="The risk engine opens the day" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="638" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b7" target="b8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" value="The AML monitor is brought to the date; a sanctioned or frozen seat's open orders are canceled" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="704" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b8" target="b9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" value="The lending pool is topped up" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="40" y="770" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b9" target="b10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="&lt;b&gt;Resting orders&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="430" y="106" width="350" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="Orders past their expiry leave the book; their holds return" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="430" y="176" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="r" target="r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="Limits the day's range crossed fill at the limit, or at the open if it gapped; the seat is the maker" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="430" y="242" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t" value="&lt;b&gt;Trading round, seat by seat&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="106" width="350" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="Market view: prices, history, volumes, news, FX, era" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="176" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t" target="t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="The behavior decides: order intents" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="242" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t1" target="t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="Order entry: board lot, minimum ticket, event damper, passive limit" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="308" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t2" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="Limits: position, sector, tier; a sell needs free shares or a located borrow" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="374" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t3" target="t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="Dropped if halted, not yet listed, delisted, or on a no-trade day" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="440" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t4" target="t5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="AML vet" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="820" y="506" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t5" target="t6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="Risk vet" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="820" y="572" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t6" target="t7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="Routed: rests, or is collected for the call or the dealer, or fills now at tape × (1 ± half-spread ± impact)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="820" y="638" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="t7" target="t8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="&lt;b&gt;After the session&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="106" width="350" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Call-over eras: one call clears the collected orders; before 1954, the dealer" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="176" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Lending: borrow fees, collateral marked to market" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="242" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Foreign seats' currency conversions" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="308" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Mark to market at the close" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="374" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="Indices computed; the risk engine assesses and may freeze or halt" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="440" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a4" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" value="Index close; if INDEX-20 falls more than 5&amp;nbsp;% in the day, the run ends (index_halt_on_breaker, after R2025 9.4.1(ii))" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="506" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a5" target="a6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" value="Today's flow moves tomorrow's prices (endogenous impact)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="572" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a6" target="a7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" value="The day closes; market-health counters" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="638" width="350" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="a7" target="a8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_col0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="b10" target="r">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="796" />
+              <mxPoint x="410" y="128" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_col1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="r2" target="t">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="268" />
+              <mxPoint x="800" y="128" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_col2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="t8" target="a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="664" />
+              <mxPoint x="1190" y="128" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Every open, order, fill and close goes to the EventLog under a run id derived from the seed; snapshot() and restore() carry the state between days. A step that raises leaves the day half-applied: by default the simulation then refuses further steps until a snapshot is restored; with atomic_steps=True each day starts from a snapshot and a failed day is rolled back, so the simulation can step again." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="850" width="1130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg" value="&lt;b&gt;Key&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="712" width="350" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="745" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t0" value="the day's bookkeeping" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="742" width="290" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="769" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t1" value="the seat: its view, decisions, valuation" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="766" width="290" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="793" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t2" value="a check, a refusal, the risk engine" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="790" width="290" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="817" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t3" value="execution and pricing" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="814" width="290" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="841" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t4" value="the lending market (core/slb)" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="838" width="290" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_s5" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="865" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="day_lg_t5" value="dashed border: opt-in, off by default" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="862" width="290" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="trade" name="4. A trade's journey">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="990" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="trade_title" value="A trade's journey, on each path" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_sub" value="frontier_market version 0.1.0. One order from decision to settlement. The two paths are kept apart: the research loop prices fills from the price series from 11 September 2006, and in a call or with the dealer before then; the exchange engine matches seats with each other." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="L" value="&lt;b&gt;Research loop&lt;/b&gt; · build_scenario() → MarketSimulation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="40" y="100" width="740" height="712" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="&lt;b&gt;Exchange engine&lt;/b&gt; · build_exchange_session() → Simulator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="820" y="100" width="740" height="712" as="geometry" />
+        </mxCell>
+        <mxCell id="L0" value="A behavior decides: an order intent (ticker, side, size, price)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="148" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" value="Order entry: board lot, minimum ticket, event damper, passive limit" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="222" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="Limits: position, sector, tier; a sell needs free shares or a located borrow" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="296" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="In the loop: halts and listing dates; the AML and risk vets (opt-in)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="370" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" value="Booked: the seat's own fee engine for the era charges FeeBreakdown.total. A buy covers a short first; a sell uses settled shares, then opens a covered short" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="566" width="680" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="L6" value="Settles T+N business days later: the shares bought and the sale proceeds are locked until then" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="656" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L7" value="Valued at each close; the event log records the order and the fill" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="70" y="730" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="L4a" value="Not marketable: rests, holding cash or shares; fills on a later day at the limit, or the open if it gapped" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="70" y="444" width="212" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="L4b" value="Call-over era: collected, and one call clears it at a single price. Before 1954: the dealer prices it" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="304" y="444" width="212" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="L4c" value="Continuous era: fills now at tape × (1 ± half-spread ± impact); the seat is the taker" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="538" y="444" width="212" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="eL0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L0" target="L1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L1" target="L2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L2" target="L3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.156;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L3" target="L4a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.156;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L4a" target="L5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L3" target="L4b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L4b" target="L5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.844;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L3" target="L4c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.844;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L4c" target="L5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL56" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L5" target="L6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eL67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="L6" target="L7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R0" value="An agent or a market maker submits an order; before 1954 it goes straight to the dealer, without a board" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="148" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="R1" value="Refused during a market or security halt" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="222" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="R2" value="Routed to a board by size and value: normal, odd lot or block trade" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="296" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="R3" value="Checked by the era's rules: session, tick, price limit, board lot" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="370" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="R4" value="Matched in that board's book by price, then time. An auction opens the session; in call-over eras, the call" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="444" width="680" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="R5" value="Trade printed (id T-ticker:board-n); the session's average price and a market maker's inventory are updated" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="566" width="680" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="R6" value="Two obligations, the buyer's cash and the seller's shares, due T+N business days later (page 5)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="656" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="R7" value="No fees are charged on this path" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="850" y="730" width="680" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="eR0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R0" target="R1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eR1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R1" target="R2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eR2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R2" target="R3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eR3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R3" target="R4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eR4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R4" target="R5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eR5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="R5" target="R6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp" value="The research loop records no pairing of buyer and seller. From 11 September 2006 a seat fills from the price series, so one seat's fill does not move the price another seat trades at, unless endogenous impact is on. Before then a call crosses the seats' own orders, and before 1954 the dealer takes the other side, so one seat's orders change another's fills. In the exchange engine, every trade has a buyer and a seller from the roster." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="836" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="900" width="1520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="54" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t0" value="the seat or agent" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="88" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="304" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t1" value="a check or a refusal" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="338" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="554" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t2" value="research-loop execution" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="588" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="804" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t3" value="exchange-engine matching" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="838" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1054" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t4" value="settlement and records" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1088" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_s5" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1304" y="922" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="trade_key_t5" value="opt-in, off by default" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1338" y="919" width="210" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="settle" name="5. Settlement and buy-in">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="settle_title" value="Settlement and buy-in, on the exchange engine" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_sub" value="frontier_market version 0.1.0. What happens to a trade's two obligations. The research loop records no buyer and seller for a trade, so no delivery can fail: it only locks and releases (right)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="A trade prints on the exchange engine (page 4)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="290" y="106" width="500" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="record_trade(): two obligations, OBL-&amp;lt;trade&amp;gt;-BUYER (cash) and OBL-&amp;lt;trade&amp;gt;-SELLER (shares), due T+N business days later" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="290" y="178" width="500" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="After each session, process_settlements() takes the obligations due that day" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="290" y="268" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="m1" target="m2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="m2" target="m3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nr" value="&lt;b&gt;Without a risk engine&lt;/b&gt; (the default)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="40" y="350" width="460" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="nr1" value="Delivery is not modeled: both legs deliver in full and settle" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="60" y="396" width="420" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="nr2" value="SETTLED" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="476" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="enr" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="nr1" target="nr2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wr" value="&lt;b&gt;With a risk engine&lt;/b&gt; (enable_settlement, opt-in)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="540" y="350" width="500" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="The buyer's cash delivers; the seller's shares deliver with a seeded probability" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="560" y="396" width="460" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="w2a" value="Delivered: SETTLED" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="560" y="476" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w2b" value="Not delivered: stays PENDING" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="476" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="At or after 11:30 on the due date (R2025 6.4.1.1): the buy-in" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="550" width="220" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" value="Buy-in price: the higher of the previous average price and the market price, plus 2&amp;nbsp;% (R2025 6.4.1.4-6.4.1.5)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="560" y="640" width="460" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="w5a" value="No previous average: not executed" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="560" y="720" width="148" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="w5b" value="No sellers: the trade is rescinded, RESCINDED (R2025 6.4.1.6)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="716" y="720" width="148" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="w5c" value="Sellers not modeled: executed, BUYIN; recorded, not traded" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="872" y="720" width="148" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="em_nr" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.6522;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="m3" target="nr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="em_wr" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="m3" target="wr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew1a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.217;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w1" target="w2a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew1b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.761;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w1" target="w2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w2b" target="w3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.761;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w3" target="w4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.161;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w4" target="w5a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w4" target="w5b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ew52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.839;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="w4" target="w5c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="st" value="&lt;b&gt;An obligation's states&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="106" width="480" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="sp" value="PENDING" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1100" y="196" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ss" value="SETTLED: delivered" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1340" y="146" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sb" value="BUYIN: bought in" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1340" y="206" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sr" value="RESCINDED: no sellers" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1340" y="266" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ss" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="sp" target="ss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="sp" target="sb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sr" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="sp" target="sr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rl" value="&lt;b&gt;The research loop&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="366" width="480" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rl1" value="No buy-ins: a sale needs shares the seller holds or has borrowed when it is placed, and the fill takes them at once, so no delivery can fail. The shares bought and the long-sale proceeds are locked until T+N business days, and the account releases them at the start of that day." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1100" y="404" width="440" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="cyc" value="The cycle, T+N, follows the dated schedule (page 7). Sources: docs/INSTITUTIONAL_DESIGN_SOURCES.md, section 3." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="560" width="480" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg" value="&lt;b&gt;Key&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="654" width="480" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1092" y="687" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_t0" value="the exchange engine and the buy-in" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="684" width="420" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1092" y="711" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_t1" value="settlement" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="708" width="420" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1092" y="735" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_t2" value="a failed delivery, a rescinded trade" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="732" width="420" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1092" y="759" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_t3" value="not executed" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="756" width="420" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1092" y="783" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="settle_lg_t4" value="dashed border: opt-in, off by default" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1130" y="780" width="420" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="slb" name="6. Securities lending">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="slb_title" value="Securities lending and covered short selling" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_sub" value="frontier_market version 0.1.0. A short sale on the research loop, from the morning's supply to the cover. Off by default: build_scenario(slb_market=True). The exchange engine has no lending market." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h0" value="&lt;b&gt;Start of day&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="106" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="&lt;b&gt;Order entry&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="420" y="106" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="&lt;b&gt;At the fill&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="106" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="&lt;b&gt;End of day&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="106" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="The lending pool is topped up: each Index-20 name to 5&amp;nbsp;% of its shares issued, in top-ups of 100 shares or more" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="170" width="340" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="A sell beyond the seat's free settled shares: its short part is located" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="420" y="170" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b&gt;The rules, at entry and again at the fill&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="420" y="260" width="340" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="rule0" value="the seat can short in this run" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="296" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule1" value="on or after 12 January 2018" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="338" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule2" value="an Index-20 name" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="380" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule3" value="the name is not suspended" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="422" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule4" value="100 shares or more" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="464" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule5" value="short position at most 10&amp;nbsp;% of shares issued" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="506" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rule6" value="today's supply covers it" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="440" y="548" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="The long part sells first" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="170" width="340" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="The short opens only if the rules and supply hold, nothing long is left, and cash plus proceeds cover 110&amp;nbsp;% of its value" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="242" width="340" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="The borrow is matched with the lowest-rate lender: a loan at the lender's 2&amp;nbsp;% a year" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="350" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="The short is booked; 110&amp;nbsp;% collateral locked from cash" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="440" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="Borrow fee: shares × price × 2&amp;nbsp;% ÷ 365" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="170" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Collateral marked to 110&amp;nbsp;% of the value: more locked from cash, or released" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="246" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="A shortfall: a penalty of 1&amp;nbsp;% of it, at least 10,000 FMU" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="336" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="a1" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="b1" target="rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="b1" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="c1" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec4d" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="c4" target="d1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="466" />
+              <mxPoint x="1160" y="196" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Later, a buy covers the short first: collateral released pro rata, the position closed, 100 or more shares returned to the pool" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="800" y="636" width="340" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ec4e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="c4" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nm" value="Not modeled: recalls, early returns, lending buy-ins, loan penalties. Disclosure above 5&amp;nbsp;% of shares issued is a reporting check only. enforce_rules=False relaxes the date, the index, the minimum and the cap." style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="760" width="1100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg" value="&lt;b&gt;Key&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="420" width="340" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1192" y="453" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_t0" value="the lending market (core/slb)" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="450" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1192" y="477" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_t1" value="a rule, a check, a penalty" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="474" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1192" y="501" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_t2" value="the seat's account" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="498" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1192" y="525" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="slb_lg_t3" value="a step in the day" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="522" width="280" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="eras" name="7. Era timeline">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eras_title" value="Era timeline: what changes, and when" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_sub" value="frontier_market version 0.1.0. Columns are the eras in time order, drawn at equal width (not to scale). A shaded cell changes on the date it names, inside its era. * stylized: FME's own date or value (docs/INSTITUTIONAL_DESIGN_SOURCES.md)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="era0" value="&lt;b&gt;Before 1954&lt;/b&gt;&lt;br&gt;to 31 Dec 1953" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era1" value="&lt;b&gt;1954-1974&lt;/b&gt;&lt;br&gt;1 Jan 1954 to 31 Dec 1974" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era2" value="&lt;b&gt;1975-1989&lt;/b&gt;&lt;br&gt;1 Jan 1975 to 14 Dec 1989" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="486" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era3" value="&lt;b&gt;1989-2001&lt;/b&gt;&lt;br&gt;15 Dec 1989 to 31 Dec 2001" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era4" value="&lt;b&gt;2002-2006&lt;/b&gt;&lt;br&gt;1 Jan 2002 to 10 Sep 2006" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era5" value="&lt;b&gt;2006-2013&lt;/b&gt;&lt;br&gt;11 Sep 2006 to 31 Dec 2013" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era6" value="&lt;b&gt;2014-2021&lt;/b&gt;&lt;br&gt;1 Jan 2014 to 6 Oct 2021" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era7" value="&lt;b&gt;2021-2022&lt;/b&gt;&lt;br&gt;7 Oct 2021 to 31 Dec 2022" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1176" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era8" value="&lt;b&gt;2023-2025&lt;/b&gt;&lt;br&gt;1 Jan 2023 to 7 Aug 2025" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1314" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="era9" value="&lt;b&gt;From Aug 2025&lt;/b&gt;&lt;br&gt;from 8 Aug 2025" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1452" y="100" width="138" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lab0" value="&lt;b&gt;Matching&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="160" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_0" value="OTC dealer" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="160" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_1" value="Call-over" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="160" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_2" value="Continuous order book" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="160" width="690" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab1" value="&lt;b&gt;Session hours&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="206" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_0" value="09:00-15:00 *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="206" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_1" value="10:00-12:00" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="206" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_2" value="10:00-13:00; 09:00-15:00 from 1 Feb 2008" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="206" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_3" value="09:00-15:00" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="206" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2" value="&lt;b&gt;Settlement&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_0" value="T+14 *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="252" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_1" value="T+7" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="252" width="276" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_2" value="T+7; T+5 from 1 Aug 2000" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="252" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_3" value="T+5; T+4 from 10 Nov 2004 *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="252" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_4" value="T+4; T+3 from 4 Jul 2011" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="252" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_5" value="T+3" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="252" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3" value="&lt;b&gt;Delivery&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="298" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_0" value="Physical certificates" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="298" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_1" value="Dematerialized from 10 Nov 2004" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="298" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_2" value="Dematerialized" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="298" width="690" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab4" value="&lt;b&gt;Daily price limit&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="344" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_0" value="10&amp;nbsp;% *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="344" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_1" value="15&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="344" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_2" value="10&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="344" width="690" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab5" value="&lt;b&gt;Board lot&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="390" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_0" value="1 share" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="390" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_1" value="100 shares; odd lots on their own board" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="390" width="1104" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_2" value="1 share" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1452" y="390" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab6" value="&lt;b&gt;Block-trade board&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="436" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c6_0" value="None" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="436" width="1104" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c6_1" value="Block-trade board" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1314" y="436" width="276" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab7" value="&lt;b&gt;Statutory regulator&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="482" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_0" value="None" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="482" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_1" value="From 15 Dec 1989" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="482" width="966" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab8" value="&lt;b&gt;Listings&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="528" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_0" value="Informal dealing" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="528" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_1" value="Regional" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="348" y="528" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_2" value="Domestic (regional names delisted 1 Jan 1975)" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="486" y="528" width="1104" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab9" value="&lt;b&gt;Foreign investors&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="574" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_0" value="Not admitted" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="574" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_1" value="Admitted from 1 Jan 1995" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="574" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_2" value="Admitted" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="574" width="828" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab10" value="&lt;b&gt;AML monitoring (opt-in)&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="620" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_0" value="None" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="620" width="690" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_1" value="From 28 Jun 2010" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="900" y="620" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_2" value="Monitored" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="620" width="276" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_3" value="Higher threshold (from 6 Oct 2023)" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1314" y="620" width="276" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab11" value="&lt;b&gt;Market makers&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="666" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_0" value="None designated" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="666" width="828" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_1" value="Formal market makers *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="666" width="552" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab12" value="&lt;b&gt;Short selling (opt-in)&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="712" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_0" value="None" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="712" width="828" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_1" value="Covered, from 12 Jan 2018" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="712" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_2" value="Covered short selling" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1176" y="712" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab13" value="&lt;b&gt;Share buybacks&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="758" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c13_0" value="Not permitted" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="758" width="966" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c13_1" value="Permitted" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1176" y="758" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab14" value="&lt;b&gt;Fees&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="804" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c14_0" value="The exchange's fixed commission scales" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="804" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c14_1" value="Fixed scales; a regulator's fee from 1 Jul 1997 *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="804" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c14_2" value="Statutory schedules: 19 Jul 2002, 29 Oct 2004, 17 Aug 2012, 11 Mar 2016, 11 Dec 2025" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="804" width="828" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab15" value="&lt;b&gt;Dividend tax, residents&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="850" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c15_0" value="15&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="850" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c15_1" value="10&amp;nbsp;% from Jun 1992, 7.5&amp;nbsp;% Jun 1995, 5&amp;nbsp;% Jun 1996" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="850" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c15_2" value="5&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="762" y="850" width="828" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="lab16" value="&lt;b&gt;Dividend tax, non-residents&lt;/b&gt;" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="40" y="896" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c16_0" value="15&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="210" y="896" width="276" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c16_1" value="10&amp;nbsp;% from 1 Jan 1989 *" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="486" y="896" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c16_2" value="10&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="624" y="896" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c16_3" value="15&amp;nbsp;% from 25 Apr 2020" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1038" y="896" width="138" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c16_4" value="15&amp;nbsp;%" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1176" y="896" width="414" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="966" width="1520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_s0" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="54" y="988" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_t0" value="OTC dealer era" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="88" y="985" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_s1" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="304" y="988" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_t1" value="call-over eras" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="338" y="985" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_s2" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="554" y="988" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_t2" value="continuous eras" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="588" y="985" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_s3" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="804" y="988" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_t3" value="a dated change inside the era" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="838" y="985" width="210" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_s4" value="" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
+          <mxGeometry x="1054" y="988" width="28" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="eras_key_t4" value="the same through the era" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1088" y="985" width="210" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

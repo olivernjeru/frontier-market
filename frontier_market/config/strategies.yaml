@@ -1,0 +1,46 @@
+# ============================================================
+# FME Strategy Specs
+# ============================================================
+# Named, parameterized strategies for the behavior registry
+# (frontier_market/participants/behaviors/registry.py).
+#
+# Each entry maps a strategy name to:
+#   behavior:   registry key (a built-in style, "param_momentum", or a
+#               name registered by a user script via @register_behavior)
+#   params:     kwargs for the behavior factory (omit for built-ins —
+#               they are parameterless singletons)
+#   archetype:  whose substrate runs it (fees, constraints, capital range);
+#               one of the 12 types in investor_types_comprehensive.yaml
+#   capital:    starting cash in FMU (omit for the archetype's typical)
+#
+# Load with:
+#   from frontier_market.participants.behaviors import (
+#       load_strategy_specs, build_strategy_participant,
+#   )
+#   specs = load_strategy_specs(".../config/strategies.yaml")
+#   p = build_strategy_participant(specs["fast_momentum"], "strat_1")
+
+strategies:
+  # Parameterized momentum on an institutional substrate.
+  fast_momentum:
+    behavior: param_momentum
+    params:
+      lookback: 10
+      top_k: 5
+      exit_threshold: -0.02
+    archetype: institutional
+    capital: 500000000
+
+  # Slower variant for comparison via counterfactual backtests.
+  slow_momentum:
+    behavior: param_momentum
+    params:
+      lookback: 21
+      top_k: 8
+    archetype: institutional
+    capital: 500000000
+
+  # A built-in style on a non-default substrate (no params).
+  foreign_macro_baseline:
+    behavior: macro
+    archetype: foreign_investor

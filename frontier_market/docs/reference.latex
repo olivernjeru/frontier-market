@@ -1,0 +1,222 @@
+% Styling for FRONTIER_MARKET_TECHNICAL_REFERENCE.pdf
+%
+% This is an --include-in-header fragment, not a full pandoc template, for a
+% reason: a full template must declare every variable pandoc expects, and a
+% missing one fails at build time or, worse, silently drops content. A header
+% fragment layers styling on top of pandoc's own maintained template, so a
+% pandoc upgrade cannot break the document's structure -- only its decoration.
+
+% ---------------------------------------------------------------------------
+% Typography
+% ---------------------------------------------------------------------------
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------------
+% Tables
+% ---------------------------------------------------------------------------
+% Several tables here are genuinely wide (the era matrix is 6 columns of dense
+% values; the traceability matrix is 9). Shrinking table type rather than
+% rotating pages keeps the reading direction constant, which matters more in a
+% reference than squeezing in one extra column.
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+
+% The body is 12 pt. Tables keep the sizes their column widths were tuned at:
+% 8 pt text (\scriptsize in a 12 pt class) and 9 pt code (\codesize, below).
+\newcommand{\codesize}{\small}
+\newcommand{\tablecodesize}{\renewcommand{\codesize}{\fontsize{9pt}{10.5pt}\selectfont}}
+\AtBeginEnvironment{longtable}{\scriptsize\tablecodesize}
+\AtBeginEnvironment{tabular}{\scriptsize\tablecodesize}
+
+% Breathing room around rules; the pandoc default is cramped at this density.
+\setlength{\aboverulesep}{0.4ex}
+\setlength{\belowrulesep}{0.5ex}
+\renewcommand{\arraystretch}{1.18}
+
+% LaTeX's default 6pt of padding on EACH side of EACH cell costs 12pt per
+% column -- 108pt across the nine-column traceability matrix, which is a fifth
+% of the text block spent on whitespace and was enough on its own to push
+% narrow columns into overfull. 3pt is still legible separation.
+\setlength{\tabcolsep}{3pt}
+
+% ---------------------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------------------
+% Kept to pandoc's own \maketitle. An earlier revision redefined it through the
+% `titling` package to inject a generated provenance block; that fought with
+% pandoc's template and failed the build with "Extra }, or forgotten
+% \endgroup". The provenance block now lives in the Markdown instead (§0
+% Document control), which is the better home anyway: the .md is a deliverable
+% in its own right, and a reader of it gets the same block.
+
+% ---------------------------------------------------------------------------
+% Running heads
+% ---------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+% The left head names the document. The other PDFs (build_reference.py
+% --docs-pdf) define \fmrunninghead as their own title before this file is read.
+\providecommand{\fmrunninghead}{frontier\_market --- Technical Reference}
+\fancyhead[L]{\footnotesize\itshape \fmrunninghead}
+\fancyhead[R]{\footnotesize\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+% \leftmark defaults to "Chapter N. Title"; strip the prefix so the running head
+% reads as the part name.
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+% ---------------------------------------------------------------------------
+% Headings
+% ---------------------------------------------------------------------------
+% LaTeX numbers nothing. The Markdown carries its own section numbers, and they
+% are the ones the prose cross-references cite; a second, competing LaTeX
+% numbering would contradict them on every page.
+\setcounter{secnumdepth}{-1}
+
+\usepackage{titlesec}
+% Chapters are the document's Parts and are already titled "Part I --- ...", so
+% the class's "Chapter 1" line is dropped rather than repeated.
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{}{0pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-18pt}{22pt}
+
+% The module compendium contributes 338 \subsubsection headings, one per module.
+% At the class default spacing that alone would add many pages of whitespace, so
+% they are tightened and set in typewriter type -- they are file paths, and
+% should read as file paths.
+\titleformat{\subsubsection}[hang]
+  {\normalfont\small\bfseries\ttfamily}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{2.0ex plus .8ex minus .2ex}{0.5ex plus .2ex}
+
+% \paragraph is still used by the deeper generated blocks; keep it breaking
+% rather than run-in.
+\titleformat{\paragraph}[hang]
+  {\normalfont\normalsize\bfseries\ttfamily}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{2.2ex plus 1ex minus .2ex}{0.6ex plus .2ex}
+
+% ---------------------------------------------------------------------------
+% Glyph coverage
+% ---------------------------------------------------------------------------
+% Latin Modern has no glyph for the box-drawing characters the ASCII diagrams in
+% this document are built from (U+2500 and neighbors), nor for a few prose
+% symbols. XeTeX does not fail on a missing glyph: it emits a "could not
+% represent character" warning and typesets nothing, so with that font every
+% ASCII diagram in the PDF would be blank while the Markdown looks right.
+%
+% Two separate causes, two separate fixes, because they sit in different fonts:
+%
+%   1. Box-drawing (144 occurrences in the source, all inside fenced code
+%      blocks) is set in the MONO font. Fixed by giving the mono family Unicode
+%      coverage. DejaVu Sans Mono is chosen because it carries the full
+%      box-drawing block and ships with essentially every Linux distribution and
+%      TeX installation.
+%
+%      THE SCALE IS LOAD-BEARING, AND 0.85 IS NOT ARBITRARY. Latin Modern Mono
+%      has an unusually narrow 0.5em advance width; DejaVu Sans Mono, like most
+%      mono faces, is 0.6em -- about 20 % wider per character at the same size.
+%      Scale=MatchLowercase matches x-HEIGHT, not width, so it made code wider
+%      and pushed the module compendium's runs of long CamelCase class names
+%      (which carry no `/` or `.` for code-breaks.lua to break at) past the
+%      measure. Measured, rebuilding the whole document at each value:
+%
+%          Scale=MatchLowercase -> 3 overfull    Scale=0.90 -> 15 overfull
+%          Scale=0.86           -> 0 overfull    Scale=0.83 ->  0 overfull
+%
+%      0.85 is chosen to sit just below the 0.86-0.90 threshold with headroom,
+%      while staying legible. Those figures were measured with a 10 pt body; at
+%      the 12 pt Liberation Serif body the count is 0 with the same scale, once
+%      code-breaks.lua also breaks long CamelCase names. If you change a font,
+%      RE-MEASURE: check with `build_reference.py --pdf 2>&1 | grep -c Overfull`
+%      and require 0.
+%
+%   2. The prose symbols sigma, left-right arrow and greater-than-or-equal (6
+%      occurrences) are mapped to their math equivalents, so they set in the
+%      math font whatever the body face carries.
+%
+% The body is 12 pt Liberation Serif and the layout is measured against it (see
+% docs/README.md): a change of body font or size needs the overfull count re-run.
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{newunicodechar}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+
+% Code
+% ---------------------------------------------------------------------------
+% Long identifiers and paths must wrap rather than run into the margin.
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{%
+  commandchars=\\\{\},
+  breaklines=true, breakanywhere=true,
+  fontsize=\small
+}
+\fvset{breaklines=true, breakanywhere=true, fontsize=\small}
+
+% Inline code carries module paths such as
+% `participants/kits/buyback_issuer/tests/test_buyback_issuer_kit.py`.
+%
+% TeX only hyphenates a "word" made of letters, and it stops at the first
+% non-letter -- so it breaks `participants` and then treats the entire
+% `/kits/buyback_issuer/...` remainder as one unbreakable token. In the module
+% compendium, where such paths appear in runs of thirty, that produced
+% overfull lines that ran past the right margin and were visually CLIPPED, i.e.
+% content silently lost. Enabling hyphenation in the tt font helps; the rest is
+% solved on the content side, by `_render_edges()` in build_reference.py, which
+% collapses a long path run into per-directory counts rather than emitting an
+% unbreakable wall of identifiers.
+% Hyphenation is disabled inside \texttt, by design.
+%
+% Enabling it removes the overfull lines but causes a worse problem: TeX
+% inserts a real hyphen at the break, so `intraday_bar_interval_seconds` would
+% set as `intraday_bar_interval_-seconds` and `test_exchange_path_prework.py`
+% as `test_exchange_path_-prework.py`. In a reference document those are
+% copyable identifiers, and a spurious hyphen makes them wrong. A hyphen that
+% is part of the text is indistinguishable from one the typesetter added.
+%
+% Overfull lines are instead prevented on the content side -- proportional
+% table column widths (`_table` in build_reference.py) and per-directory
+% collapsing of long path runs (`_render_edges`) -- which is where the problem
+% actually belongs.
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{{\codesize\ttfamily\hyphenchar\font=-1\relax #1}}
+
+% Prefer a loose line to one that overflows the measure. In a reference full of
+% unbreakable identifiers this is the correct trade: a slightly ragged line is
+% readable, a clipped one is wrong.
+\sloppy
+\tolerance=9999
+
+% ---------------------------------------------------------------------------
+% Block quotes -- used for the Part VI derived-content warning
+% ---------------------------------------------------------------------------
+\usepackage{framed}
+\usepackage{xcolor}
+\definecolor{shadecolor}{RGB}{247,244,236}
+\definecolor{rulecolour}{RGB}{176,138,44}
+\renewenvironment{quote}{%
+  \def\FrameCommand{\color{rulecolour}\vrule width 3pt\hspace{10pt}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}\small
+}{\endMakeFramed}
+
+% ---------------------------------------------------------------------------
+% Links and spacing
+% ---------------------------------------------------------------------------
+\usepackage[normalem]{ulem}
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
+\vbadness=10000
+\hfuzz=6pt
+
+% Do not let a lone heading sit at the foot of a page.
+\widowpenalty=10000
+\clubpenalty=10000

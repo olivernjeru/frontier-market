@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frontier-market"
+dynamic = ["version"]
+description = "A deterministic, era-aware simulator of a fictional frontier stock exchange (FME)"
+readme = "README.md"
+# 3.11: the test suite needs tomllib, and Python 3.10 reaches end of life in
+# October 2026. On 3.10 the package installs and runs, but the suite does not
+# collect.
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Oliver Njeru" }]
+keywords = ["market microstructure", "agent-based simulation", "frontier markets",
+            "exchange design", "synthetic data"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: OS Independent",
+]
+# Every entry has a live importer: numpy throughout, PyYAML for the
+# configuration, hijridate in core/regulatory/calendar.py.
+dependencies = [
+    "numpy>=2.0",
+    "PyYAML>=6.0",
+    "hijridate>=2.0",
+]
+
+[project.optional-dependencies]
+# The plots in frontier_market/viz/. 3.10.9 is the oldest version checked.
+visualization = ["matplotlib>=3.10.9"]
+# Parquet persistence (synthetic/persistence.py, format="parquet"). Imported
+# lazily, so the package installs and runs without it. 16.0 is the oldest
+# version checked (with numpy 2.5.4); numpy here is 2.x.
+parquet = ["pyarrow>=16.0"]
+# Everything the full test suite needs.
+dev = ["pytest>=7.0", "pyarrow>=16.0", "matplotlib>=3.10.9"]
+
+[tool.setuptools.dynamic]
+version = { attr = "frontier_market.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["frontier_market*"]
+# The tests stay in the repository; they read files the wheel does not carry.
+exclude = ["*.tests", "*.tests.*"]
+# Only folders with an __init__.py are packages. In pyproject.toml this
+# defaults to true, which would make frontier_market/docs/ (no __init__.py, on
+# purpose) a namespace package and ship its build tooling in the wheel.
+namespaces = false
+
+# Data the code reads at run time through __file__: the market configuration.
+# simulation/provenance.py fingerprints these files with the source, so a wheel
+# install and the source tree report the same source fingerprint.
+[tool.setuptools.package-data]
+"frontier_market.config" = ["*.yaml", "market_data/*.yaml"]
+"frontier_market.frictions" = ["config/*.yaml"]
+
+[tool.pytest.ini_options]
+# MUST stay in sync with pytest.ini, which takes precedence when both are
+# present; tests/test_suite_configuration.py asserts both lists against the
+# filesystem.
+testpaths = [
+    "tests",
+    "frontier_market/tests",
+    "frontier_market/tests/stress",
+    "frontier_market/core/tests",
+    "frontier_market/core/market_making/tests",
+    "frontier_market/frictions/tests",
+    "frontier_market/participants/tests",
+    "frontier_market/participants/kits/market_maker/tests",
+    "frontier_market/participants/kits/buyback_issuer/tests",
+    "frontier_market/risk/tests",
+    "frontier_market/simulation/tests",
+    "frontier_market/synthetic/tests",
+    "frontier_market/synthetic/intraday/tests",
+    "frontier_market/infrastructure/tests",
+    "frontier_market/viz/tests",
+]
+markers = [
+    "slow: end-to-end tests that run a full experiment pipeline (deselect with -m 'not slow')",
+    "unit: fast unit tests",
+]
