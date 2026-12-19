@@ -7,7 +7,7 @@
         <mxCell id="time_title" value="FME through time, 1920 to 2025" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="time_sub" value="frontier_market version 0.1.0. How trades meet in each period, and the dates on which the main rules change. A run trades under the rules in force on each of its days." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="time_sub" value="frontier_market version 0.1.1. How trades meet in each period, and the dates on which the main rules change. A run trades under the rules in force on each of its days." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="time_h1" value="&lt;b&gt;How trades meet&lt;/b&gt;, 1920 to 2025" style="text;html=1;whiteSpace=wrap;fontSize=15;align=left;verticalAlign=middle;fontColor=#000000;" parent="1" vertex="1">
@@ -238,7 +238,7 @@
         <mxCell id="dot_short" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#333333;strokeColor=#333333;" parent="1" vertex="1">
           <mxGeometry x="1246" y="471" width="12" height="12" as="geometry" />
         </mxCell>
-        <mxCell id="ms_short" value="&lt;b&gt;12 January 2018&lt;/b&gt;&lt;br&gt;Short selling, with borrowed shares" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=12;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=4;spacingBottom=4;" parent="1" vertex="1">
+        <mxCell id="ms_short" value="&lt;b&gt;29 December 2017&lt;/b&gt;&lt;br&gt;Short selling, with borrowed shares" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#c9a227;fontSize=12;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=4;spacingBottom=4;" parent="1" vertex="1">
           <mxGeometry x="1164" y="340" width="176" height="92" as="geometry" />
         </mxCell>
         <mxCell id="stem_short" value="" style="endArrow=none;html=1;strokeWidth=1;strokeColor=#888888;" parent="1" edge="1">
@@ -285,7 +285,7 @@
         <mxCell id="trade_title" value="The life of a trade" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="trade_sub" value="frontier_market version 0.1.0. One order, from the decision to settlement, on each of the simulator's two paths." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="trade_sub" value="frontier_market version 0.1.1. One order, from the decision to settlement, on each of the simulator's two paths." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="s1" value="&lt;b&gt;1. A participant decides&lt;/b&gt;: buy or sell, which shares, how many, and at what price" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=4;spacingBottom=4;" parent="1" vertex="1">
@@ -413,7 +413,7 @@
         <mxCell id="run_title" value="A simulation run" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="run_sub" value="frontier_market version 0.1.0. A run of the daily loop (build_scenario): what goes in, what happens on each trading day, and what comes out." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="run_sub" value="frontier_market version 0.1.1. A run of the daily loop (build_scenario): what goes in, what happens on each trading day, and what comes out." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="r1" value="&lt;b&gt;1. The inputs&lt;/b&gt;&lt;ul style=&quot;margin:4px 0 0 0;padding-left:18px&quot;&gt;&lt;li&gt;A seed: a number that fixes every random choice in the run&lt;/li&gt;&lt;li&gt;A start date, a number of trading days and a number of securities&lt;/li&gt;&lt;li&gt;Options, most of them off&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;fontSize=13;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;spacingBottom=4;" parent="1" vertex="1">

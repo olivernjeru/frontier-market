@@ -378,13 +378,13 @@ DIAGRAM_SOURCE = DOCS_DIR / "FME_EXPLAINED.drawio"
 DIAGRAMS: Dict[str, Tuple[str, str]] = {
     "fme-through-time.png": (
         "FME through time",
-        "2be1292acc607fab052bc9f2a53a7a8a0950066b7929cffc79d8dcee6e4adb2c"),
+        "431afc99aa031f0226aa6d82e2f200d1cae3789d012668173356122ea9dda20a"),
     "life-of-a-trade.png": (
         "The life of a trade",
-        "bf19dc9fdd6563618a022806f9b7d363f25a15ae1dcb79d104243de56c599f3b"),
+        "6883a862a8b5bf72172a0265bc5d78d9d3816fafd395190864b72b077bdc4b2b"),
     "simulation-run.png": (
         "A simulation run",
-        "b667375fa82ea3e6800d61ce4214fadd893fd8c33b221f7c8034d9c02e712979"),
+        "89361a8e51bfcee381b66b9c2899c97e62ee61e25aa0fae620f2e50bb1292135"),
 }
 
 

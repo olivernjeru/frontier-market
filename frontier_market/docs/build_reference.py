@@ -1080,6 +1080,9 @@ def sync_front_matter(md: str, man: Dict[str, Any]) -> str:
     The front matter carries no test-suite figures: those come from running
     pytest, which this script must not do (the currency guard is itself part of
     that suite, so a generator that ran it would recurse).
+
+    Every ``version:`` line takes the package version: the document's own
+    (``document:``) and the package's (``package:``).
     """
     end = md.index("\n---", 4)
     head, rest = md[:end], md[end:]
@@ -1087,7 +1090,7 @@ def sync_front_matter(md: str, man: Dict[str, Any]) -> str:
         head = re.sub(rf"^(\s*{key}:\s*).*$", rf"\g<1>{get(man)}",
                       head, count=1, flags=re.M)
     head = re.sub(r'^(\s*version:\s*)".*"$', rf'\g<1>"{man["package_version"]}"',
-                  head, count=1, flags=re.M)
+                  head, flags=re.M)
     return head + rest
 
 

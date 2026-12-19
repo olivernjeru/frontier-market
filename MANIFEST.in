@@ -1,0 +1,5 @@
+# The source distribution carries the package and its metadata. The tests stay
+# in the repository: they read files only the repository has (examples/,
+# ARCHITECTURE.drawio, pytest.ini). setuptools adds tests/test*.py to every
+# source distribution by default; this line takes them out.
+prune tests

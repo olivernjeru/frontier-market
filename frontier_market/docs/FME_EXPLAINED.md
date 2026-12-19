@@ -56,7 +56,7 @@ Other rules change on their own dates:
 - 10 November 2004: a central depository holds shares electronically, and paper
   certificates end.
 - 4 July 2011: settlement at T+3.
-- 12 January 2018: short selling, with borrowed shares.
+- 29 December 2017: short selling, with borrowed shares.
 - 7 October 2021: companies may buy back their own shares.
 - 8 August 2025: the board lot falls from 100 shares to 1.
 

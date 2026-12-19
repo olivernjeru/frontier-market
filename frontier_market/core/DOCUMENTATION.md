@@ -267,7 +267,7 @@ Timeline-aware market maker simulation (informal pre-2014 vs formal post-2014).
 |--------|-------------|---------|
 | `mode.py` | `MarketMakerMode` (BROKER_DRIVEN, FORMAL) | Which regime is in force: broker-driven before 2014, formal after |
 | `broker_driven.py` | `BrokerDrivenMM` | Pre-2014 informal MM; inventory and realized profit booked from its fills |
-| `formal.py` | `FormalMarketMaker`, `QuoteObligation`, `QuoteStatus` | Post-2014 with 100M FMU capital, 5% max spread, min presence; the obligation is measured (presence), not enforced |
+| `formal.py` | `FormalMarketMaker`, `QuoteObligation`, `QuoteStatus` | Post-2014 with 100M FMU capital, 5% max spread, min presence (FME's own stylized values, with no cited source); the obligation is measured (presence), not enforced |
 | `engine.py` | `MarketMakerEngine` | Coordinator: auto-selects mode based on timeline. Manages all MMs per security and books each registered maker's fill (`update_inventory`: inventory, realized profit on an average-cost basis) |
 | `presence_harness.py` | `PresenceHarness`, `SessionPresenceReport`, `MakerPresence` | Drives presence measurement across a session (`QuoteObligation.tick_presence` needs a session clock to accrue `presence_pct`). Event-driven (session observer) + sampled fallback; phase gate = REGULAR + CALL_TRADING only |
 
@@ -312,7 +312,7 @@ CDR centrally-cleared SLB system. Eligible: Index 20 constituents only.
 | `collateral.py` | `CollateralManager` | The 110% requirement and the margin-call penalty, 1% (min FMU 10,000); `SLBMarket` marks collateral to market daily on the `Account` |
 | `matching.py` | `SLBMatchingEngine` | Borrowers → highest rate, lenders → lowest rate. 6 matching criteria Proc 9.1.1 |
 | `market.py` | `SLBMarket` | The lending market the simulation uses: borrow, collateral, daily fee and mark-to-market, cover. Recalls, buy-ins and loan penalties are not modeled |
-| `short_selling.py` | `ShortSellingManager`, `ShortPosition` | Covered-only per FME's short-selling regulations (2017). Thresholds: 5% disclosure, 10% max aggregate |
+| `short_selling.py` | `ShortSellingManager`, `ShortPosition` | Covered-only, under the 2017 short-selling regulations. Thresholds: 5% disclosure, 10% max aggregate |
 | `fees.py` | `SLBFeeCalculator` | Borrower 0.55% total, lender 16% of lending fee. Gross: S×P×R×D/365 |
 
 ### indices/ — FME Index Calculations (6 modules)

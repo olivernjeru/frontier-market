@@ -1,6 +1,6 @@
 """
-FME Trading Session Rules
-=========================
+Trading sessions by era
+=======================
 
 Implements the trading sessions of R2025 Rule 6.1, the trading rules FME
 follows (``docs/INSTITUTIONAL_DESIGN_SOURCES.md``, section 2.2).

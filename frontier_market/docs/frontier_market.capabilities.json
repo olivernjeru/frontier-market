@@ -397,12 +397,12 @@
   ],
   "config_inventory": [
     {
-      "bytes": 22601,
+      "bytes": 22604,
       "kind": "yaml",
       "path": "config/investor_types_comprehensive.yaml"
     },
     {
-      "bytes": 18613,
+      "bytes": 19215,
       "kind": "yaml",
       "path": "config/market_data/fees.yaml"
     },
@@ -426,12 +426,12 @@
     "archetypes": 11,
     "behaviors": 13,
     "eras": 10,
-    "loc_live": 44940,
-    "loc_test": 34413,
+    "loc_live": 45014,
+    "loc_test": 34608,
     "modules_live": 167,
     "modules_live_excluding_dunder_init": 138,
-    "modules_test": 172,
-    "modules_total": 339,
+    "modules_test": 173,
+    "modules_total": 340,
     "public_api_names": 355,
     "roster_presets": 4,
     "subpackages_documented": 26
@@ -1769,10 +1769,10 @@
         "core/agents/mode.py"
       ],
       "kind": "live",
-      "loc": 53,
+      "loc": 54,
       "path": "core/agents/__init__.py",
       "private_functions": [],
-      "summary": "FME Market Maker Modes Module — Timeline-aware market maker implementation based on FME regulations"
+      "summary": "FME Market Maker Modes Module — Timeline-aware market maker implementation, under the market-making rules FME follows (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 1.2)"
     },
     "core/agents/broker_driven.py": {
       "classes": [
@@ -1838,7 +1838,7 @@
       "loc": 423,
       "path": "core/agents/formal.py",
       "private_functions": [],
-      "summary": "Formal Market Maker (Post-2014) — FME market-participant rules compliant market maker"
+      "summary": "Formal Market Maker (Post-2014) — A formal market maker under the market-making rules FME follows"
     },
     "core/agents/mode.py": {
       "classes": [
@@ -2780,7 +2780,7 @@
       "loc": 346,
       "path": "core/regulatory/board_lots.py",
       "private_functions": [],
-      "summary": "FME Board Lot Rules — Timeline-aware board lot definitions for routing orders to appropriate boards"
+      "summary": "Boards and board lots by era — Timeline-aware board lot definitions for routing orders to appropriate boards"
     },
     "core/regulatory/calendar.py": {
       "classes": [
@@ -2839,7 +2839,7 @@
       "private_functions": [
         "_as_datetime"
       ],
-      "summary": "FME Regulatory Engine — Central coordinator for FME's trading rules and regulations: every simulation component reads the rules through this engine"
+      "summary": "FME Regulatory Engine — Central coordinator for FME's trading rules: every simulation component reads the rules through this engine"
     },
     "core/regulatory/era_profile.py": {
       "classes": [
@@ -2948,7 +2948,7 @@
       "private_functions": [
         "_add_months"
       ],
-      "summary": "FME Price Limit Rules — Enforces the daily price limits of R2025 Rule 5.10, the trading rules FME follows (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 2.1)"
+      "summary": "Daily price limits by era — Enforces the daily price limits of R2025 Rule 5.10, the trading rules FME follows (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 2.1)"
     },
     "core/regulatory/reference_price.py": {
       "classes": [
@@ -3008,10 +3008,10 @@
         "core/regulatory/era_profile.py"
       ],
       "kind": "live",
-      "loc": 280,
+      "loc": 282,
       "path": "core/regulatory/tick_sizes.py",
       "private_functions": [],
-      "summary": "FME Tick Size Rules — Enforces FME-mandated price increments (bidding advances) based on price level"
+      "summary": "Tick sizes by era — Enforces the price increments (bidding advances) by price level: R2023 Rule 5.9's table from 11 September 2006 and the floor's dealing spreads before it (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 2.1)"
     },
     "core/regulatory/timeline.py": {
       "classes": [
@@ -3088,7 +3088,7 @@
         "_as_date",
         "_shift"
       ],
-      "summary": "FME Trading Session Rules — Implements the trading sessions of R2025 Rule 6.1, the trading rules FME follows (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 2.2)"
+      "summary": "Trading sessions by era — Implements the trading sessions of R2025 Rule 6.1, the trading rules FME follows (`docs/INSTITUTIONAL_DESIGN_SOURCES.md`, section 2.2)"
     },
     "core/settlement/__init__.py": {
       "classes": [],
@@ -3326,7 +3326,7 @@
         "core/slb/short_selling.py"
       ],
       "kind": "live",
-      "loc": 464,
+      "loc": 465,
       "path": "core/slb/market.py",
       "private_functions": [],
       "summary": "SLB Market — short-selling orchestration — Wires the SLB engine (`SLBMatchingEngine`, `ShortSellingManager`, `CollateralManager`, `SLBFeeCalculator`) into a single service that lets a participant open, carry, and cover **covered short sales** against the participant's `Account`"
@@ -3374,7 +3374,7 @@
       "loc": 233,
       "path": "core/slb/short_selling.py",
       "private_functions": [],
-      "summary": "Covered Short-Selling — Implements FME's covered short-selling rules (in force from 12 January 2018; the sources document, section 4, gives the regulations they follow and where FME differs)"
+      "summary": "Covered Short-Selling — Implements FME's covered short-selling rules (in force from 29 December 2017; the sources document, section 4, gives the regulations they follow and where FME differs)"
     },
     "core/tests/__init__.py": {
       "classes": [],
@@ -4188,7 +4188,7 @@
         "test_gating_archetype_era_eligibility_suspension",
         "test_min_quantity_and_participant_cap",
         "test_the_cap_is_per_participant",
-        "test_short_selling_starts_on_12_january_2018",
+        "test_short_selling_starts_on_29_december_2017",
         "test_finite_supply_borrow_can_fail",
         "test_a_short_borrow_after_the_supply_check_raises",
         "test_an_account_refusal_after_the_borrow_raises",
@@ -4207,7 +4207,7 @@
         "participants/substrate/account.py"
       ],
       "kind": "test",
-      "loc": 195,
+      "loc": 199,
       "path": "core/tests/test_slb_market.py",
       "private_functions": [
         "_mkt",
@@ -4296,6 +4296,7 @@
       "dotted": "engine",
       "functions": [],
       "imported_by": [
+        "frictions/tests/test_loaded_schedule_levies.py",
         "tests/test_engine.py"
       ],
       "imports": [
@@ -4320,6 +4321,7 @@
       "imported_by": [
         "engine/__init__.py",
         "frictions/fees.py",
+        "frictions/tests/test_loaded_schedule_levies.py",
         "tests/test_engine.py"
       ],
       "imports": [],
@@ -4415,6 +4417,7 @@
       "dotted": "frictions.fees",
       "functions": [
         "regulatory_brokerage_max",
+        "statutory_levy_rates",
         "statutory_fee_rate",
         "fee_schedule_dates",
         "participant_fee_engine",
@@ -4426,6 +4429,7 @@
         "frictions/__init__.py",
         "frictions/market_impact.py",
         "frictions/tests/test_fee_engine_wiring.py",
+        "frictions/tests/test_loaded_schedule_levies.py",
         "participants/archetype.py",
         "participants/kits/buyback_issuer/kit.py",
         "participants/participant.py",
@@ -4448,9 +4452,11 @@
         "infrastructure/exact_sum.py"
       ],
       "kind": "live",
-      "loc": 688,
+      "loc": 747,
       "path": "frictions/fees.py",
-      "private_functions": [],
+      "private_functions": [
+        "_levy_rates"
+      ],
       "summary": ""
     },
     "frictions/maker_taker.py": {
@@ -4577,6 +4583,35 @@
       "path": "frictions/tests/test_fee_engine_wiring.py",
       "private_functions": [],
       "summary": "`fee_engine_factory`, the era-correct fee engine every run charges through"
+    },
+    "frictions/tests/test_loaded_schedule_levies.py": {
+      "classes": [],
+      "dotted": "frictions.tests.test_loaded_schedule_levies",
+      "functions": [
+        "load_schedule",
+        "test_a_levy_outside_the_six_names_is_priced",
+        "test_the_known_case_moves_by_exactly_the_new_levy",
+        "test_a_trades_levies_equal_the_schedules_on_every_shipped_date",
+        "test_a_renamed_levy_keeps_its_amount",
+        "test_a_levy_under_its_line_name_is_the_same_levy",
+        "test_a_malformed_levy_is_refused",
+        "test_the_cost_plot_counts_a_loaded_levy_among_the_levies"
+      ],
+      "imported_by": [],
+      "imports": [
+        "engine/__init__.py",
+        "engine/loader.py",
+        "frictions/fees.py",
+        "viz/plots.py"
+      ],
+      "kind": "test",
+      "loc": 164,
+      "path": "frictions/tests/test_loaded_schedule_levies.py",
+      "private_functions": [
+        "_levies",
+        "_add_levy"
+      ],
+      "summary": "Every levy in a fee schedule is priced, under its own name"
     },
     "frictions/tests/test_market_impact_law.py": {
       "classes": [
@@ -10574,6 +10609,7 @@
         "test_an_equity_trade_costs_something",
         "test_statutory_fees_follow_the_schedule_in_force",
         "test_day_trading_pays_the_rebated_exchange_fee",
+        "test_day_trading_starts_on_22_november_2021",
         "test_day_trading_without_standard_brokerage_rates_raises",
         "test_era_rosters_follow_the_era_profile",
         "test_the_exchange_scales_charge_by_share_price",
@@ -10596,7 +10632,7 @@
         "participants/registry.py"
       ],
       "kind": "test",
-      "loc": 266,
+      "loc": 279,
       "path": "tests/test_dated_fee_schedule.py",
       "private_functions": [
         "_fees"
@@ -10876,6 +10912,7 @@
         "md_text",
         "test_front_matter_counts_match_the_code",
         "test_front_matter_version_matches_the_package",
+        "test_the_builder_syncs_every_version_line",
         "test_document_control_fingerprint_matches_the_tree",
         "test_manifest_is_byte_identical_to_a_fresh_generation",
         "test_generated_regions_are_current",
@@ -10898,10 +10935,11 @@
       ],
       "imports": [],
       "kind": "test",
-      "loc": 580,
+      "loc": 594,
       "path": "tests/test_technical_reference_is_current.py",
       "private_functions": [
         "_front_matter",
+        "_front_matter_versions",
         "_strip_generated",
         "_basename_index",
         "_resolve",
@@ -10944,6 +10982,7 @@
         "plot_trading_cost"
       ],
       "imported_by": [
+        "frictions/tests/test_loaded_schedule_levies.py",
         "viz/__init__.py",
         "viz/tests/test_plots.py"
       ],
@@ -10954,7 +10993,7 @@
         "synthetic/stylized_facts.py"
       ],
       "kind": "live",
-      "loc": 794,
+      "loc": 805,
       "path": "viz/plots.py",
       "private_functions": [
         "_matplotlib",
@@ -11064,7 +11103,7 @@
     }
   },
   "package": "frontier_market",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "public_api": {
     "config": [],
     "core": [
@@ -11479,5 +11518,5 @@
     "market_maker_ecosystem"
   ],
   "schema_version": 1,
-  "source_fingerprint": "b141a167bdfd676c6113159bd84a840b98cd70464c0c4b7d48555cf6cdc0246d"
+  "source_fingerprint": "70ae3eedbec753eb802ff417c34e3649c863f837ced00fcd310f7c02d2676777"
 }

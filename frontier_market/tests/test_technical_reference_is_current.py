@@ -151,12 +151,26 @@ def test_front_matter_counts_match_the_code(manifest, md_text):
     )
 
 
+def _front_matter_versions(text: str) -> list:
+    """Every ``version:`` value in the front matter, in order (the document's
+    and the package's); ``_front_matter`` keeps only the last."""
+    end = text.index("\n---", 4)
+    return re.findall(r'^\s*version:\s*"([^"]*)"\s*$', text[4:end], re.M)
+
+
 def test_front_matter_version_matches_the_package(manifest, md_text):
-    fm = _front_matter(md_text)
-    assert fm.get("version") == manifest["package_version"], (
-        f"front matter says version {fm.get('version')!r}; the package reports "
+    versions = _front_matter_versions(md_text)
+    assert len(versions) == 2 and set(versions) == {manifest["package_version"]}, (
+        f"front matter says versions {versions!r}; the package reports "
         f"{manifest['package_version']!r}"
     )
+
+
+def test_the_builder_syncs_every_version_line(builder, manifest, md_text):
+    """A new version reaches both version lines; a builder that rewrote only
+    the first left the package's at the old version."""
+    synced = builder.sync_front_matter(md_text, dict(manifest, package_version="9.9.9"))
+    assert _front_matter_versions(synced) == ["9.9.9", "9.9.9"]
 
 
 def test_document_control_fingerprint_matches_the_tree(manifest, md_text):

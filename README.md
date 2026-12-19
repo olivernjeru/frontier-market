@@ -23,7 +23,14 @@ regulatory eras, from an over-the-counter dealer market to a continuous limit or
 
 ## Install
 
-Python 3.11 or newer. From a copy of this repository:
+Python 3.11 or newer. From PyPI:
+
+```bash
+python -m pip install frontier-market                    # the simulator
+python -m pip install "frontier-market[visualization]"   # plus matplotlib, for the plots
+```
+
+Or from a copy of this repository, which also holds the tests and the examples:
 
 ```bash
 python -m pip install .                    # the simulator
@@ -63,6 +70,23 @@ other's prices, which is what makes counterfactual replay exact; before that dat
 or a dealer links them, and the counterfactual functions refuse such a run. In the
 exchange-grade order book, agents interact and move prices. Sections 5 and 8 of the
 technical reference explain when to use which.
+
+## Examples
+
+`examples/` holds three short scripts, each a question about one rule: what a shorter
+settlement cycle, a securities lending market and a lower exchange fee change in a
+simulated year. Each runs the same year more than once with only that rule changed,
+prints what moved, and ends with what it cannot show. Run one from this folder after
+installing the package:
+
+```bash
+python examples/settlement_cycle.py
+```
+
+`examples/README.md` describes all three. The test suite runs them and checks what their
+text says. A notebook built from them runs all three in Google Colab, after a cell that
+installs this version:
+[open the notebook in Colab](https://colab.research.google.com/github/olivernjeru/frontier-market/blob/v0.1.1/examples/frontier_market_examples.ipynb).
 
 ## Tests
 
@@ -105,10 +129,12 @@ python -m pytest -m "not slow"      # without the end-to-end runs
 Read these before relying on a result.
 
 - **Participation does not respond to cost.** Whether an order goes ahead depends on
-  the era's board lot and the participant's limits, not on what the trade costs: nothing
-  in the participant model trades more or less because trading costs more or less. (A
-  minimum-ticket rule exists, but no shipped archetype carries the minimum commission it
-  needs, so it never applies.)
+  the era's board lot and the participant's limits, not on what the trade costs. A levy
+  reaches trading only through wealth: participants size orders as a share of their
+  equity, so a seat that pays less sends slightly larger orders, and a few of its trades
+  grow by a board lot (`examples/fee_change.py` shows it). (A minimum-ticket rule
+  exists, but no shipped archetype carries the minimum commission it needs, so it never
+  applies.)
 - **Participants follow fixed rules.** None responds strategically to another or to a
   change of rules, and nothing computes an equilibrium. A rule change therefore shows its
   mechanical effect, not the response a strategic trader would make

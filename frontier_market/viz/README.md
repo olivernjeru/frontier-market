@@ -74,8 +74,10 @@ components fall into five groups, stacked bottom to top: brokerage (with a broke
 commission, when one is set), VAT on brokerage, stamp duties (transfer and contract note),
 statutory levies, and certificate handling (the physical-settlement cost before the central
 depository). `FeeBreakdown` names components and does not group them, so `COMPONENT_GROUPS`
-maps each name to its group; a component missing from the map raises instead of vanishing
-from the chart. The trade is priced by value alone: a board-lot trade, and an exchange scale
+maps each name to its group. A levy the schedule names that the map lacks, as in a schedule
+loaded through the config override, counts among the statutory levies
+(`frictions.fees.statutory_levy_rates`); any other component missing from the map raises
+instead of vanishing from the chart. The trade is priced by value alone: a board-lot trade, and an exchange scale
 that charges by the share price charges its rate for prices above its bands.
 `archetype=None` prices at the schedule's maximum brokerage (what a retail seat pays); an
 `InvestorArchetype` prices at its negotiated rate.

@@ -2,7 +2,7 @@
 Covered Short-Selling
 =====================
 
-Implements FME's covered short-selling rules (in force from 12 January 2018; the
+Implements FME's covered short-selling rules (in force from 29 December 2017; the
 sources document, section 4, gives the regulations they follow and where
 FME differs).
 

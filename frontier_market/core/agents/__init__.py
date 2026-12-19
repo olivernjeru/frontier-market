@@ -2,7 +2,8 @@
 FME Market Maker Modes Module
 =============================
 
-Timeline-aware market maker implementation based on FME regulations.
+Timeline-aware market maker implementation, under the market-making rules FME
+follows (``docs/INSTITUTIONAL_DESIGN_SOURCES.md``, section 1.2).
 
 Market Maker Eras:
 ------------------

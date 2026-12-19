@@ -20,7 +20,7 @@ from frontier_market.core.slb.market import (
 from frontier_market.participants.substrate.account import Account
 
 
-D = date(2024, 6, 19)  # a trading day after short selling began (12 January 2018)
+D = date(2024, 6, 19)  # a trading day after short selling began (29 December 2017)
 
 
 def _mkt(**kw) -> SLBMarket:
@@ -70,10 +70,14 @@ def test_the_cap_is_per_participant():
     assert not m.open_short(a, "MZIM", 100, 50.0, fee=0.0, sim_date=D, can_short_sell=True)[0]
     assert m.open_short(b, "MZIM", 100, 50.0, fee=0.0, sim_date=D, can_short_sell=True)[0]
 
-def test_short_selling_starts_on_12_january_2018():
+def test_short_selling_starts_on_29_december_2017():
+    """The date of the official supplement that prints the 2017 regulations."""
     m, a = _mkt(), _acct()
-    assert not m.short_allowed_on(date(2018, 1, 11))
-    assert m.short_allowed_on(date(2018, 1, 12))
+    assert SHORT_SELLING_EFFECTIVE_DATE == date(2017, 12, 29)
+    assert not m.short_allowed_on(date(2017, 12, 28))
+    assert m.short_allowed_on(date(2017, 12, 29))
+    ok, why = m.validate("p", "MZIM", 100, date(2017, 12, 28), can_short_sell=True)
+    assert not ok and why.endswith("before 29 December 2017)")
 
 
 def test_finite_supply_borrow_can_fail():

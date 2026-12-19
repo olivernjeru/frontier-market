@@ -82,7 +82,7 @@ class ParticipantRegistry:
           only (CONTINUOUS_LOB, from 11 September 2006) -- algorithmic prop
           desks, index/passive products, and long/short hedge funds are
           post-automation. The long/short short leg is further gated by the SLB
-          layer (from 12 January 2018), so a long_short_fund built earlier runs
+          layer (from 29 December 2017), so a long_short_fund built earlier runs
           long-only.
         - crowdfunding_investor: recent only (era starting 2023+).
         - issuer: only when ``buybacks_permitted`` (from 7 October 2021). A

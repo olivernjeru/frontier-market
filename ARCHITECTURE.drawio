@@ -7,7 +7,7 @@
         <mxCell id="pkg_title" value="Package architecture" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="pkg_sub" value="frontier_market version 0.1.0. Each box is a subpackage with its module count and what it imports. Every import points down the page." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="pkg_sub" value="frontier_market version 0.1.1. Each box is a subpackage with its module count and what it imports. Every import points down the page." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="fm" value="&lt;b&gt;frontier_market/&lt;/b&gt; — the simulator (167 modules)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fcfcfc;strokeColor=#9e9e9e;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;" parent="1" vertex="1">
@@ -125,7 +125,7 @@
         <mxCell id="flow_title" value="From seed to outputs" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="flow_sub" value="frontier_market version 0.1.0. What a run reads and what it writes. The top row is the research loop; the bottom row is the exchange engine, which builds no synthetic world." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="flow_sub" value="frontier_market version 0.1.1. What a run reads and what it writes. The top row is the research loop; the bottom row is the exchange engine, which builds no synthetic world." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="inp" value="&lt;b&gt;Inputs&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
@@ -290,7 +290,7 @@
         <mxCell id="day_title" value="One trading day: MarketSimulation.step()" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="day_sub" value="frontier_market version 0.1.0. The order of MarketSimulation._step_body (simulation/loop.py). Inside act(), a seat's behavior decides, then order entry shapes the order, then its limits are checked." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="day_sub" value="frontier_market version 0.1.1. The order of MarketSimulation._step_body (simulation/loop.py). Inside act(), a seat's behavior decides, then order entry shapes the order, then its limits are checked." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="b" value="&lt;b&gt;Before the session&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
@@ -550,7 +550,7 @@
         <mxCell id="trade_title" value="A trade's journey, on each path" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="trade_sub" value="frontier_market version 0.1.0. One order from decision to settlement. The two paths are kept apart: the research loop prices fills from the price series from 11 September 2006, and in a call or with the dealer before then; the exchange engine matches seats with each other." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="trade_sub" value="frontier_market version 0.1.1. One order from decision to settlement. The two paths are kept apart: the research loop prices fills from the price series from 11 September 2006, and in a call or with the dealer before then; the exchange engine matches seats with each other." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="L" value="&lt;b&gt;Research loop&lt;/b&gt; · build_scenario() → MarketSimulation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;" parent="1" vertex="1">
@@ -717,7 +717,7 @@
         <mxCell id="settle_title" value="Settlement and buy-in, on the exchange engine" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="settle_sub" value="frontier_market version 0.1.0. What happens to a trade's two obligations. The research loop records no buyer and seller for a trade, so no delivery can fail: it only locks and releases (right)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="settle_sub" value="frontier_market version 0.1.1. What happens to a trade's two obligations. The research loop records no buyer and seller for a trade, so no delivery can fail: it only locks and releases (right)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="m1" value="A trade prints on the exchange engine (page 4)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
@@ -878,7 +878,7 @@
         <mxCell id="slb_title" value="Securities lending and covered short selling" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="slb_sub" value="frontier_market version 0.1.0. A short sale on the research loop, from the morning's supply to the cover. Off by default: build_scenario(slb_market=True). The exchange engine has no lending market." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="slb_sub" value="frontier_market version 0.1.1. A short sale on the research loop, from the morning's supply to the cover. Off by default: build_scenario(slb_market=True). The exchange engine has no lending market." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="h0" value="&lt;b&gt;Start of day&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">
@@ -1023,7 +1023,7 @@
         <mxCell id="eras_title" value="Era timeline: what changes, and when" style="text;html=1;whiteSpace=wrap;fontSize=22;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="18" width="1520" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="eras_sub" value="frontier_market version 0.1.0. Columns are the eras in time order, drawn at equal width (not to scale). A shaded cell changes on the date it names, inside its era. * stylized: FME's own date or value (docs/INSTITUTIONAL_DESIGN_SOURCES.md)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
+        <mxCell id="eras_sub" value="frontier_market version 0.1.1. Columns are the eras in time order, drawn at equal width (not to scale). A shaded cell changes on the date it names, inside its era. * stylized: FME's own date or value (docs/INSTITUTIONAL_DESIGN_SOURCES.md)." style="text;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;fontColor=#444444;" parent="1" vertex="1">
           <mxGeometry x="40" y="54" width="1520" height="36" as="geometry" />
         </mxCell>
         <mxCell id="era0" value="&lt;b&gt;Before 1954&lt;/b&gt;&lt;br&gt;to 31 Dec 1953" style="rounded=0;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" parent="1" vertex="1">

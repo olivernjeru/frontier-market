@@ -62,7 +62,7 @@ opening portfolios (see "The call-over has no intermediary" below).
 
 `long_short_fund` is the market-neutral **hedge** archetype: it goes long
 top-ranked names and short bottom-ranked names in equal notional (covered
-shorts via the SLB market, so the short leg is gated from 12 January 2018 —
+shorts via the SLB market, so the short leg is gated from 29 December 2017 —
 earlier dates run long-only). It carries `market_neutral: true`, which makes its sector
 and tier limits and the risk engine's concentration monitor measure its exposure
 net (offsetting legs cancel) rather than gross. Era availability: continuous-LOB eras (from 11 September 2006), like
@@ -142,10 +142,15 @@ Two gotchas for a study that varies fees:
   shares it. Mutating it in place changes every seat in the process; give a seat its
   own copy with `dataclasses.replace`.
 
-Statutory levies, the tick and the price-limit band enter no rule here and no
-behavior's sizing (behaviors pass `archetype.brokerage_rate` to
-`target_buy_quantity`), so cutting them changes no order. FME's scripted participants
-have no cost-elastic participation, and any study that varies fee levels inherits that.
+Statutory levies, the tick and the price-limit band enter none of the rules here and no
+behavior's sizing formula (behaviors pass `archetype.brokerage_rate` to
+`target_buy_quantity`). A levy still reaches order sizes through equity: every behavior
+sizes an order as a share of the seat's equity, which the levies it pays lower. A cut
+leaves a seat more equity, so it sends slightly larger orders; after rounding to whole
+board lots, most trades stay the same and a few grow by a board lot (the repository's
+`examples/fee_change.py` shows it). FME's scripted
+participants have no cost-elastic participation, and any study that varies fee levels
+inherits that.
 
 The event-risk and passive-limit steps (3 and 4) share a principle worth stating
 once: *a policy knob may shrink or delay exposure, it may never stand between a
@@ -462,7 +467,7 @@ positions** end-to-end, via the
   to market daily with margin calls/penalties; a **daily borrow fee** accrues
   into PnL.
 - **Regulatory rules** (gated by `enforce_rules`, with a research toggle to relax): Index-20
-  eligibility only, from 12 January 2018 (FME short-selling regulations), a 10% short
+  eligibility only, from 29 December 2017 (the 2017 short-selling regulations), a 10% short
   position cap per participant, 5% disclosure, CMR suspension.
 
 `Participant.on_fill` routes a sell beyond settled holdings to the short path
@@ -485,7 +490,7 @@ per-archetype date table**; the era's flags are the single source of truth (DRY)
 - `proprietary_trader` / `passive_investor` — electronic era only (CONTINUOUS_LOB, from 11 September 2006).
 - `crowdfunding_investor` — recent only (era starting 2023+).
 - `long_short_fund` — electronic era only (CONTINUOUS_LOB, from 11 September 2006);
-  its short leg needs the SLB market (from 12 January 2018), so before that it runs long-only.
+  its short leg needs the SLB market (from 29 December 2017), so before that it runs long-only.
 - `issuer` — only when `buybacks_permitted` (from 7 October 2021).
 
 `build_scenario(name, era=...)` filters agent groups by this eligibility, so a

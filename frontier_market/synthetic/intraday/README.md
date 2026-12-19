@@ -23,7 +23,7 @@ intraday timescale are encoded here.
 | Tick sizes | All quoted/traded prices snapped to the tick grid |
 | Board lots | Era-aware (1 share from 8 August 2025; 100 shares before) via `Timeline.min_board_lot` |
 | Block trades | Off-market prints, do not affect VWAP |
-| Day trading | IDT identification + fee rebate hooks |
+| Day trading | Not identified here: no module pairs a day's trades. The fee engine prices a trade its caller flags (`frictions.fees.FeeEngine(is_day_trading=True)`, from 22 November 2021; sources document, section 5.4) |
 | Market making | Era-aware availability; an inventory-aware maker whose maximum spread and minimum quantity are FME's own values (stylized); presence is measured, no minimum is enforced (see [`market_maker.py`](market_maker.py)) |
 | Direct market access | From 1 October 2019 the exchange's guidelines bar high-frequency and algorithmic trading through the direct market access facility (sources document, section 2.8); bars under 60 seconds from that date log a notice, and both cadences run |
 | Opening auction algorithm | Maximum Volume Algorithm — equilibrium price = price at which greatest number of securities matched, constrained to the day's limit of the previous VWAP |

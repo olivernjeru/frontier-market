@@ -1,0 +1,86 @@
+# Uploads one version's gated wheel and sdist to PyPI by trusted publishing.
+#
+# Started by hand (the Actions tab, or `gh workflow run publish.yml`) once the
+# GitHub release of the version carries both files. The inputs are the tag and
+# the SHA-256 of each file as the release gate recorded it. The first job
+# downloads both files from the release and compares them with those digests.
+# The second job runs in the `pypi` environment, which waits for a maintainer's
+# approval; it downloads and compares both files again, then uploads exactly
+# those bytes. No PyPI token is stored: PyPI trusts this workflow and this
+# environment. The one third-party action is pinned to a commit, named in its
+# comment. Inputs reach the scripts as environment variables, never pasted into
+# them.
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release tag, for example v0.1.1"
+        required: true
+        type: string
+      wheel_sha256:
+        description: "SHA-256 of the gated wheel"
+        required: true
+        type: string
+      sdist_sha256:
+        description: "SHA-256 of the gated sdist"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+  WHEEL_SHA256: ${{ inputs.wheel_sha256 }}
+  SDIST_SHA256: ${{ inputs.sdist_sha256 }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the release's files and compare them with the gated ones
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a version tag: $TAG"; exit 1; }
+          [[ "$WHEEL_SHA256" =~ ^[0-9a-f]{64}$ && "$SDIST_SHA256" =~ ^[0-9a-f]{64}$ ]] \
+            || { echo "each digest must be 64 lowercase hex digits"; exit 1; }
+          VERSION="${TAG#v}"
+          WHEEL="frontier_market-${VERSION}-py3-none-any.whl"
+          SDIST="frontier_market-${VERSION}.tar.gz"
+          gh release download "$TAG" --dir dist --pattern "$WHEEL" --pattern "$SDIST"
+          [ "$(find dist -type f | wc -l)" -eq 2 ] || { echo "expected exactly $WHEEL and $SDIST"; exit 1; }
+          printf '%s  %s\n' "$WHEEL_SHA256" "dist/$WHEEL" "$SDIST_SHA256" "dist/$SDIST" \
+            | sha256sum --check --strict
+          printf '%s\n' "Checked against the gated files:" "- $WHEEL $WHEEL_SHA256" \
+            "- $SDIST $SDIST_SHA256" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/frontier-market/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and compare again, right before the upload
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          WHEEL="frontier_market-${VERSION}-py3-none-any.whl"
+          SDIST="frontier_market-${VERSION}.tar.gz"
+          gh release download "$TAG" --dir dist --pattern "$WHEEL" --pattern "$SDIST"
+          [ "$(find dist -type f | wc -l)" -eq 2 ] || { echo "expected exactly $WHEEL and $SDIST"; exit 1; }
+          printf '%s  %s\n' "$WHEEL_SHA256" "dist/$WHEEL" "$SDIST_SHA256" "dist/$SDIST" \
+            | sha256sum --check --strict
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          print-hash: true

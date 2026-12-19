@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 type: software
 title: "frontier_market: a simulator of the fictional Frontier Market Exchange"
-version: "0.1.0"
-date-released: "2026-12-08"
+version: "0.1.1"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.24969083"
 license: Apache-2.0
 repository-code: "https://github.com/olivernjeru/frontier-market"

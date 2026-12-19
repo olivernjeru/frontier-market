@@ -46,12 +46,12 @@ def test_an_equity_trade_costs_something():
     (dt.date(2010, 3, 1), {"cmr_investor_fee": 120.0, "icf_broker_contribution": 10.0,
                            "fme_fee": 120.0, "fme_compensation_fund_fee": 10.0,
                            "cdr_fee": 60.0, "cdr_guarantee_fund_fee": 0.0}),
-    # 2012-08-17 to 2016-03-10
+    # 2012-08-17 to 2016-02-25
     (dt.date(2015, 1, 1), {"cmr_investor_fee": 120.0, "icf_broker_contribution": 10.0,
                            "fme_fee": 120.0, "cdr_fee": 60.0,
                            "cdr_guarantee_fund_fee": 10.0,
                            "fme_compensation_fund_fee": 0.0}),
-    # from 2016-03-11
+    # from 2016-02-26
     (dt.date(2020, 1, 1), {"cdr_fee": 80.0}),
     # after the 2022 amendment: the equity levies are unchanged
     (dt.date(2023, 1, 1), {"cmr_investor_fee": 120.0, "cdr_fee": 80.0}),
@@ -66,6 +66,16 @@ def test_statutory_fees_follow_the_schedule_in_force(on, expected):
 def test_day_trading_pays_the_rebated_exchange_fee():
     # 0.12% exchange fee less the 5% day-trading rebate: 0.114% of 100,000.
     assert round(_fees(dt.date(2023, 1, 1), is_day_trading=True).get("fme_fee", 0.0), 2) == 114.0
+
+
+@pytest.mark.unit
+def test_day_trading_starts_on_22_november_2021():
+    """The exchange launched day trading on 22 November 2021 (sources document,
+    section 5.4): a flagged trade the day before has no rule, and on that day it
+    pays the rebated exchange fee."""
+    with pytest.raises(ValueError, match="No effective fee rule"):
+        _fees(dt.date(2021, 11, 21), is_day_trading=True)
+    assert round(_fees(dt.date(2021, 11, 22), is_day_trading=True).get("fme_fee", 0.0), 2) == 114.0
 
 
 @pytest.mark.unit
@@ -148,13 +158,16 @@ def test_the_regulators_transaction_fee_starts_in_july_1997():
         (dt.date(2002, 7, 19), 0.0180, 0.015),
         (dt.date(2004, 10, 28), 0.0180, 0.015),
         (dt.date(2004, 10, 29), 0.0178, 0.015),
-        (dt.date(2016, 3, 10), 0.0178, 0.015),
-        (dt.date(2016, 3, 11), 0.0176, 0.0136),
+        (dt.date(2016, 2, 25), 0.0178, 0.015),
+        (dt.date(2016, 2, 26), 0.0176, 0.0136),
+        (dt.date(2016, 3, 10), 0.0176, 0.0136),
     ],
 )
 def test_the_commission_cap_follows_each_statutory_schedule(on, small, large):
     """19 July 2002: 1.80 %, at most 1.5 % above 100,000; 29 October 2004:
-    1.78 %; 11 March 2016: 1.76 %, at most 1.36 % above."""
+    1.78 %; 26 February 2016, the date of the supplement that prints it: 1.76 %,
+    at most 1.36 % above (10 March 2016 is the last day the listing date would
+    have left at 1.78 %)."""
     fe = FeeEngine(on=on)
     small_trade = fe.equity_trade_cost(50_000)
     large_trade = fe.equity_trade_cost(1_000_000)

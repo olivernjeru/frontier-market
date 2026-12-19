@@ -3,7 +3,7 @@
 # The archetypes a roster seats (participants/registry.py), one block each.
 #
 # Sources. Each brokerage rate is a negotiated rate set against the 1.76 % cap
-# of the schedule in force from 11 March 2016 (sources document, section 5.1);
+# of the schedule in force from 26 February 2016 (sources document, section 5.1);
 # the fee engine charges the same share of the cap in force on each trade date,
 # with the era's statutory levies, stamp duties and VAT. No type carries a
 # minimum commission: the statutory schedule sets maximum rates and no minimum

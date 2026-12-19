@@ -4,8 +4,8 @@ Buy-In Processor
 
 Handles automatic forced purchases when sellers fail to deliver.
 
-FME Buy-In Rules:
------------------
+Buy-ins (R2025 Rule 6.4.1):
+---------------------------
 1. Triggered at 11:30 AM on the settlement day (Rule 6.4.1.1)
 2. Buy-in price = 2 % above the previous session average or the prevailing
    market price, whichever is higher (Rule 6.4.1.4); for a security trading

@@ -52,7 +52,7 @@ source fingerprint that every run records
 can differ, two copies with the same fingerprint cannot.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .core import (
     Simulator,

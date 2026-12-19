@@ -1,6 +1,6 @@
 """
-FME Price Limit Rules
-=====================
+Daily price limits by era
+=========================
 
 Enforces the daily price limits of R2025 Rule 5.10, the trading rules FME
 follows (``docs/INSTITUTIONAL_DESIGN_SOURCES.md``, section 2.1).
@@ -372,7 +372,7 @@ class PriceLimitRules:
     def describe(self) -> str:
         """Get human-readable description of price limit rules."""
         lines = [
-            "FME Price Limit Rules:",
+            "FME Price Limits:",
             "-" * 30,
             f"Normal Board: ±{self.get_limit_percentage(BoardType.NORMAL)*100:.0f}%",
             f"Recovery board: ±{self.get_limit_percentage(BoardType.RECOVERY)*100:.0f}%",

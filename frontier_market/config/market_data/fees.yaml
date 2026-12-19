@@ -10,8 +10,12 @@
 #   checked against the official text. The 2025 schedule keeps the 2016 values.
 # - Stamp duty on transfers and on contract notes, and VAT on brokerage, follow
 #   their own dated tables.
-# - FME Day Trading Operational Guidelines: rebate structures and conditional rates
-# Effective dates are the effective_from keys below.
+# - From 22 November 2021: the exchange's day-trading guidelines, a rebate on its
+#   levy for a trade that offsets a position opened the same day.
+# Effective dates are the effective_from keys below. A schedule takes the date of
+#   the official supplement that prints it; the 2002 and 2012 schedules take the
+#   date of the weekly issue that lists them, their supplements' dates not being
+#   found (the sources document, Method).
 # The schedule follows the statutory schedules cited in the sources document
 # (docs/INSTITUTIONAL_DESIGN_SOURCES.md, section 5).
 
@@ -211,7 +215,8 @@ fme_equities_trading_fees:
       # the exchange's and the regulator's transaction fees on each buyer and
       # seller. The two 0.01 % compensation fund fees of this schedule come out
       # of the broker's commission and add nothing to the investor's cost, so
-      # they are not charged here.
+      # they are not charged here. Its date is that of the weekly issue that
+      # lists the schedule: its supplement's own date was not found.
       - effective_from: 2002-07-19
         effective_to: 2004-10-28
         regulatory_period: "2002 statutory schedule"
@@ -267,9 +272,11 @@ fme_equities_trading_fees:
             notes: "Excluding statutory fees"
 
       # From 17 August 2012 the exchange's 0.01 % compensation fund fee becomes
-      # the depository's guarantee fund fee; every rate is unchanged.
+      # the depository's guarantee fund fee; every rate is unchanged. Its date is
+      # that of the weekly issue that lists the amendment: its supplement's own
+      # date was not found (the sources document, section 5.1).
       - effective_from: 2012-08-17
-        effective_to: 2016-03-10
+        effective_to: 2016-02-25
         regulatory_period: "2012 statutory schedule"
         source: "Statutory schedule of 29 October 2004, as amended on 17 August 2012"
         components:
@@ -294,10 +301,11 @@ fme_equities_trading_fees:
             rate_above_threshold: 0.018 # the prescribed rate above the threshold
             notes: "Excluding statutory fees"
 
-      - effective_from: 2016-03-11
+      # The date of the official supplement that prints the schedule.
+      - effective_from: 2016-02-26
         effective_to: 2025-12-10
         regulatory_period: "2016 statutory schedule"
-        source: "Statutory schedule of 11 March 2016"
+        source: "Statutory schedule of 26 February 2016"
         components:
           brokerage_max_tiered:
             small_trades:
@@ -312,7 +320,7 @@ fme_equities_trading_fees:
             cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
             cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
             fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
-            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee (confirmed per FME Day Trading Guidelines)
+            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee
             cdr_guarantee_fund_fee: 0.0001 # 0.01% CDR guarantee fund fee
           odd_lots: # fewer shares than one board lot
             max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
@@ -342,7 +350,7 @@ fme_equities_trading_fees:
             cmr_transaction_fee: 0.0012 # 0.12% CMR transaction fee
             cmr_investor_compensation_fund_fee: 0.0001 # 0.01% ICF fee
             fme_transaction_fee: 0.0012 # 0.12% FME transaction fee
-            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee (confirmed per FME Day Trading Guidelines)
+            cdr_transaction_fee: 0.0008 # 0.08% CDR transaction fee
             cdr_guarantee_fund_fee: 0.0001 # 0.01% CDR guarantee fund fee
           odd_lots: # fewer shares than one board lot
             max_commission_fmu: 100 # the most an odd lot up to the threshold is charged
@@ -356,10 +364,10 @@ fme_equities_trading_fees:
       rebate_eligibility: "Any offsetting trades within the trading session will attract a day trading rebate"
 
       periods:
-        - effective_from: 2017-03-27 # Approximate introduction of day trading guidelines
+        - effective_from: 2021-11-22 # the exchange launched day trading that day
           effective_to: null
-          regulatory_period: "FME Day Trading Guidelines"
-          source: "FME Day Trading Operational Guidelines, regarding applicable rebates"
+          regulatory_period: "The exchange's day-trading guidelines"
+          source: "The exchange's Day Trading Operational Guidelines (the rebates) and its press release of 3 December 2021 (the start)"
           components:
             rebated_statutory_fees:
               fme_transaction_levy:

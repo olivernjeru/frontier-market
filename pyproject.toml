@@ -30,15 +30,25 @@ dependencies = [
     "hijridate>=2.0",
 ]
 
+[project.urls]
+# The links on the PyPI page. The DOI cites every version.
+Repository = "https://github.com/olivernjeru/frontier-market"
+Documentation = "https://github.com/olivernjeru/frontier-market/tree/main/frontier_market/docs"
+Changelog = "https://github.com/olivernjeru/frontier-market/blob/main/CHANGELOG.md"
+Issues = "https://github.com/olivernjeru/frontier-market/issues"
+DOI = "https://doi.org/10.5281/zenodo.24969083"
+
 [project.optional-dependencies]
-# The plots in frontier_market/viz/. 3.10.9 is the oldest version checked.
-visualization = ["matplotlib>=3.10.9"]
+# The plots in frontier_market/viz/. 3.10.0 is the oldest version checked: the
+# full test suite passes on it with Python 3.13 and the numpy, PyYAML and pyarrow
+# of Google Colab's runtime, so installing the extra there keeps Colab's matplotlib.
+visualization = ["matplotlib>=3.10.0"]
 # Parquet persistence (synthetic/persistence.py, format="parquet"). Imported
 # lazily, so the package installs and runs without it. 16.0 is the oldest
 # version checked (with numpy 2.5.4); numpy here is 2.x.
 parquet = ["pyarrow>=16.0"]
 # Everything the full test suite needs.
-dev = ["pytest>=7.0", "pyarrow>=16.0", "matplotlib>=3.10.9"]
+dev = ["pytest>=7.0", "pyarrow>=16.0", "matplotlib>=3.10.0"]
 
 [tool.setuptools]
 # Data ships only through [tool.setuptools.package-data] below. With the
@@ -54,6 +64,7 @@ version = { attr = "frontier_market.__version__" }
 where = ["."]
 include = ["frontier_market*"]
 # The tests stay in the repository; they read files the wheel does not carry.
+# MANIFEST.in keeps them out of the sdist too.
 exclude = ["*.tests", "*.tests.*"]
 # Only folders with an __init__.py are packages. In pyproject.toml this
 # defaults to true, which would make frontier_market/docs/ (no __init__.py, on

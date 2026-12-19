@@ -15,7 +15,7 @@ section 4):
   exhausted.
 - 110% collateral (`COLLATERAL_RATIO`) locked from the participant's own cash,
   daily mark-to-market with margin calls/penalties, daily borrow fee into PnL.
-- Eligibility = Index-20 constituents only; allowed from 12 January 2018; a
+- Eligibility = Index-20 constituents only; allowed from 29 December 2017; a
   10% short position cap per participant; CMR suspension. All Regulatory rules are gated by ``enforce_rules``
   (a research toggle that relaxes them).
 
@@ -41,9 +41,10 @@ from .fees import SLBFeeCalculator
 from .matching import SLBMatchingEngine
 from .short_selling import MAX_PARTICIPANT_SHORT, ShortSellingManager
 
-# Covered short selling is permitted from the regulations' publication, 12
-# January 2018 (sources document, section 4).
-SHORT_SELLING_EFFECTIVE_DATE = date(2018, 1, 12)
+# Covered short selling is permitted from the regulations' publication, 29
+# December 2017, the date of the official supplement that prints them (sources
+# document, section 4, and its Method).
+SHORT_SELLING_EFFECTIVE_DATE = date(2017, 12, 29)
 
 DEFAULT_BASE_LEND_RATE = 0.02      # 2% annualized lending rate
 DEFAULT_BORROWER_MAX_RATE = 0.10   # borrower's acceptable max rate
@@ -177,7 +178,7 @@ class SLBMarket:
         if not can_short_sell:
             return False, "archetype not permitted to short-sell"
         if not self.short_allowed_on(sim_date):
-            return False, "short-selling not permitted (disabled or before 12 January 2018)"
+            return False, "short-selling not permitted (disabled or before 29 December 2017)"
         if self.enforce_rules and self.eligible_tickers and ticker not in self.eligible_tickers:
             return False, f"{ticker} not Index-20 eligible for SLB"
         if ticker in self.shorts.suspended_tickers or self.shorts.global_suspension:

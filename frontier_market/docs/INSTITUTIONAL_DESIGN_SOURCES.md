@@ -68,6 +68,14 @@ Each entry was checked against the source itself, not a search summary or an abs
 - **A dated change**, such as a new fee schedule, a tax rate or a settlement cycle, is dated
   by the instrument that made it where that instrument was found; otherwise by a history or
   report that records it, or by a stylized date. The entry says which.
+- **A legal notice with no commencement clause** comes into operation "on the date of its
+  publication in the Gazette" (the Statutory Instruments Act, 2013, section 23(1); before
+  25 January 2013, "on the day of publication", the Interpretation and General Provisions
+  Act, Cap. 2, section 27(1)). A notice is printed in a dated Kenya Gazette supplement and
+  listed later in a weekly issue; no text or decision found says which date is meant, and
+  Kenya Law uses both. FME dates each such notice by its supplement's own date, except
+  Legal Notices 125 of 2002 and 88 of 2012, whose supplements' dates were not found: they
+  take the date of the issue that lists them (section 5.1).
 - **Published studies and reports** were read at the page or table cited.
 
 Where FME's value is not the source's, the entry gives both. Where two sources disagree,
@@ -117,7 +125,7 @@ cycle, the end of physical settlement, foreign access and the dividend withholdi
 | Physical settlement (`DEMATERIALIZED_FROM`, dated) | before 10 November 2004 | Follows: the central depository was commissioned on 10 November 2004 (NSE, "Our story"). |
 | `min_board_lot`, `has_odd_lots_board` | 1 before 1954; 100 with an odd-lot board from 1954 to 7 August 2025; 1 without one from 8 August 2025 | Follows R2023 6.3 and 6.4 (a 100-share lot; odd lots of at most 99 on their own board) and R2025 6.3.1-6.3.3 (one security), from the day the exchange applied the change. Simplified: FME applies the 2023 values back to 1954. |
 | `has_block_trade_board` | from 2023 | Follows R2023 (Rule 6.5.3) and R2025 (Rule 6.4.3); stylized before 2023. |
-| `has_formal_market_makers` | from 2014 | Stylized date. R2025 defines a market maker as a person appointed for a security under the exchange's rules, and Rule 5.11 binds their orders to those rules. |
+| `has_formal_market_makers` | from 2014 | Stylized date. R2025 defines a market maker as a person appointed for a security under the exchange's rules, and Rule 5.11 binds their orders to those rules. A formal market maker's capital (100 million FMU, 30 million FMU of it liquid) and quoting obligations (a 5 % maximum spread, a 100-share minimum quote held at least 5 minutes, quotes present 80 % of continuous trading; `core/agents/formal.py`) are FME's own stylized values; no source is cited for them. |
 | `has_statutory_regulator` | from 15 December 1989 | Follows: the statute commenced on 15 December 1989 (above). |
 | Foreign investors (`FOREIGN_INVESTORS_FROM`, dated) | from 1 January 1995 | Follows: restrictions on foreign portfolio investment on the exchange were lifted in January 1995 ([Ngugi, 2003a, p. 34](#ref-ngugi2003a)); the source gives the month, and FME applies its first day. |
 | `regional_listings` | 1954 to 31 December 1974; they delist on 1 January 1975 | Follows (section 7.2). |
@@ -304,8 +312,8 @@ restricted and unrestricted labels but enforces no foreign-ownership cap on eith
 ## 4. Securities lending and short selling
 
 The sources are the Capital Markets (Securities Lending, Borrowing and Short-selling)
-Regulations, 2017 (Legal Notice 295 of 2017, which appeared in the Kenya Gazette of 12
-January 2018), and the CDSC's lending framework: its Securities Lending and Borrowing
+Regulations, 2017 (Legal Notice 295 of 2017, in Kenya Gazette Supplement No. 191 of 29
+December 2017), and the CDSC's lending framework: its Securities Lending and Borrowing
 Rules, 2022, its SLB Operational Procedures, 2022, its answers to the questions of its
 April 2021 webinar, and its SLB Finance Model.
 
@@ -316,7 +324,7 @@ April 2021 webinar, and its SLB Finance Model.
 | Disclosure | a short position reaching 5 % of the shares in issue is flagged (`ShortSellingManager.check_disclosure_threshold`) | Regulation 16(1) | follows |
 | Position cap | each participant's short position in a security is at most 10 % of the shares in issue | Regulation 16(3): a participant and related persons hold at most 10 % | follows; simplified: FME has no related persons, so each participant stands alone |
 | Suspension and price controls | short selling can be suspended for a security or for all (`ShortSellingManager.suspend_ticker`) | Regulation 17: the CMA may suspend short sales or impose price controls, and reviews them at least once a week | simplified: price controls and the weekly review are not modeled |
-| Start | short selling from 12 January 2018 | the regulations appeared in the Kenya Gazette of 12 January 2018 | follows |
+| Start | short selling from 29 December 2017 | the regulations have no commencement clause (regulation 1 is citation only); made on 27 November 2017, they are printed in Kenya Gazette Supplement No. 191, a special issue dated 29 December 2017 (Legislative Supplement No. 96), and the weekly issue of 12 January 2018 lists them (the National Treasury's letter of 17 January 2018: they "appeared in the Kenya Gazette of 12th January, 2018"). FME uses the supplement's date (Method) | follows |
 | Eligible securities | INDEX-20 constituents | Procedure 6.1: the NSE 20 Share Index constituents | follows |
 | Size and term | at least 100 shares; 1 to 365 days | Procedures 7.1 and 8.1 (100 shares); webinar answers, question 7 (1 to 365 days) | follows |
 | Central counterparty | a matched loan is novated, the depository standing between lender and borrower | SLB Rules 2022, rule 20(3) | follows |
@@ -360,7 +368,7 @@ sell's.
 | 19 July 2002 | 1.80 | 0.00 | 0.02 | 0.28 | 0.10 | 2.20 | 2.20 |
 | 29 October 2004 | 1.78 | 0.00 | 0.02 | 0.32 | 0.10 | 2.22 | 2.22 |
 | 10 November 2004 | 1.78 | 0.00 | 0.02 | 0.32 | 0.00 | 2.12 | 2.12 |
-| 11 March 2016 | 1.76 | 0.00 | 0.02 | 0.34 | 0.00 | 2.12 | 2.12 |
+| 26 February 2016 | 1.76 | 0.00 | 0.02 | 0.34 | 0.00 | 2.12 | 2.12 |
 | 25 April 2020 | 1.76 | 0.25 | 0.02 | 0.34 | 0.00 | 2.37 | 2.37 |
 | 1 January 2021 | 1.76 | 0.28 | 0.02 | 0.34 | 0.00 | 2.40 | 2.40 |
 | 16 December 2021 | 1.76 | 0.00 | 0.02 | 0.34 | 0.00 | 2.12 | 2.12 |
@@ -372,8 +380,9 @@ sell's.
 - *The 2002 schedule.* The Capital Markets (Licensing Requirements) (General) Regulations,
   2002 (Legal Notice 125 of 2002), Fifth Schedule, paragraph 2, as made: Kenya Gazette
   Supplement No. 65, listed in the Kenya Gazette, Vol. CIV, No. 48, of 19 July 2002; Kenya
-  Law records it as "Commenced on 19 July 2002". The gazetted supplement is not online;
-  the Capital Markets Authority's and the NSE's published copies agree cell for cell. Up
+  Law records it as "Commenced on 19 July 2002". The gazetted supplement is not online, so
+  its own date was not found, and FME uses the listing date; the Capital Markets
+  Authority's and the NSE's published copies agree cell for cell. Up
   to KSh 100,000: net brokerage commission 1.80 %, transaction fees NSE 0.14 % and CMA
   0.14 %, Investor Compensation Fund fees NSE 0.01 % and CMA 0.01 %; above KSh 100,000,
   "Open to negotiation subject to a maximum of 1.5%". The notes: "Stockbrokerage
@@ -400,19 +409,28 @@ sell's.
   under "CMA INVESTOR COMPENSATION FUND %" and "CDSC GUARANTEE FUND %". Legal Notice
   88 of 2012 (made on 27 June 2012; listed in the Kenya Gazette of 17 August 2012),
   regulation 30, only amends three column headings: the NSE's fund column becomes "CDSC
-  GUARANTEE FUND". Legal Notice 112 of 2013, regulation 17, adds private-transfer fees.
-- *The 2016 schedule.* Legal Notice 35 of 2016 (11 March 2016). The Kenya Law
+  GUARANTEE FUND". Its supplement's own date was not found (Kenya Law's scan of the
+  notice starts without the supplement's cover), so FME uses the listing date; no rate
+  depends on it. Legal Notice 112 of 2013, regulation 17, adds private-transfer fees.
+- *The 2016 schedule.* Legal Notice 35 of 2016 (made on 23 December 2015; Kenya Gazette
+  Supplement No. 21, dated 26 February 2016; Kenya Law dates it 11 March 2016, the date of
+  the Gazette that lists it; FME uses the supplement's date). The Kenya Law
   consolidation as at 6 October 2023, the CMA's revision of 26 July 2022 and a revised
   edition of August 2017 agree cell for cell. Up to KES 100,000: net brokerage commission
   1.76 %, NSE 0.12 %, CMA 0.12 %, CDSC 0.08 %, CDSC Guarantee Fund 0.01 %, CMA Investor
   Compensation Fund 0.01 %, maximum total cost to the investor 2.10 %. Above KES 100,000:
-  a commission open to negotiation, at most 1.36 %; maximum total cost 1.70 %. All three
-  copies print the NSE cell as "2"; the row totals imply 0.12 %. The odd-lot note keeps
+  a commission open to negotiation, at most 1.36 %; maximum total cost 1.70 %. The
+  gazetted notice (Kenya Subsidiary Legislation, 2016, p. 1522) and all three later copies
+  print the NSE cell as "2"; the row totals imply 0.12 %. The odd-lot note keeps
   KSh 100 up to KSh 3,000 and charges 1.76 % above. The schedule sets no minimum
   commission on secondary trades; its only minimum, KES 100, is on the placing commission
-  for new issues (paragraph 1(b)(i)). Legal Notice 135 of 2022 (12 August 2022) adds a
-  government-bond fee table and raises the private-transfer cap from 1.5 % to 1.7 %; the
-  equity table is unchanged.
+  for new issues (paragraph 1(b)(i)). Legal Notice 135 of 2022 (Kenya Subsidiary
+  Legislation, 2022, p. 866; Kenya Law dates it 12 August 2022) replaces paragraph 3, the
+  fee tables for corporate and government bonds; the equity table is unchanged. Kenya
+  Law's consolidation as at 6 October 2023 prints a private-transfer cap of 1.7 % and
+  cites this notice in its note to the schedule, but the gazetted notice amends only
+  paragraph 3; the August 2017 edition and the CMA's copy of 26 July 2022 print 1.5 %,
+  and no gazetted source for 1.7 % was found. FME charges no private-transfer fee.
 - *The 2025 Regulations.* The Capital Markets (Licensing Requirements) (General)
   Regulations, 2025 (Legal Notice 197 of 2025, Kenya Gazette Supplement No. 210 of 11
   December 2025, in force that day) revoke the 2002 Regulations (regulation 59). Their
@@ -427,11 +445,11 @@ sell's.
 which the schedule takes out of the broker's commission, are not charged to the
 investor); the 2004 schedule from 29 October 2004; the same rates from 17 August 2012,
 with the exchange's fund fee renamed the depository's guarantee fund fee; and the 2016
-schedule from 11 March 2016, which holds to the present: runs dated after 11 December
+schedule from 26 February 2016, which holds to the present: runs dated after 11 December
 2025 use it, as the 2025 table's printed totals do. No archetype carries a minimum
 commission. The odd-lot note is in every version from 2002, so the fee engine charges an
 odd lot worth up to 3,000 FMU the 100 FMU maximum, and an odd lot worth more the note's
-rate (1.8 % to 10 March 2016, 1.76 % from 11 March 2016) at the negotiated discount; the
+rate (1.8 % to 25 February 2016, 1.76 % from 26 February 2016) at the negotiated discount; the
 charge ends with odd lots themselves. Each archetype's brokerage rate is set against the
 2016 cap (1.76 %), and a participant pays the same share of the cap in force on the trade
 date: retail pays the cap, 1.80 % from 19 July 2002 and 1.78 % from 29 October 2004.
@@ -522,6 +540,29 @@ reduced during the 1992/93 fiscal year to 5 percent for the local investors and 
 percent for non-residents" ([Ngugi, 2003b, p. 14](#ref-ngugi2003b)). FME follows the dated table, the
 paper's more specific record, and keeps the non-resident rate at 10 % through the 1990s
 (stylized).
+
+### 5.4 Day trading
+
+`fees.yaml`'s day-trading block prices a trade only for a fee engine built with
+`is_day_trading=True`, which no run built by `build_scenario` sets. The caller flags a
+trade that offsets a position opened the same day; FME pairs no trades. The block follows
+the exchange's *Day Trading Operational Guidelines* (the file is dated 1 September 2021),
+made under the Capital Markets Act, the Central Depositories Act 2000 and the exchange's
+trading rules. Their definition is FME's: "the buying and selling or selling and buying
+of shares of the same security on the same account on the same day"; and "Rebates will be
+offered on all trade offsetting positions created on the same day". Their table rebates
+5 % of the exchange's 0.12 % levy and none of the CMA's 0.12 % or the CDSC's 0.08 %. It
+prints the exchange's chargeable levy as "0.0114%"; FME charges 0.114 %, which the 5 %
+implies. The rebate is on levies only, so a flagged trade pays the standard trade's
+brokerage, VAT and duties.
+
+The exchange launched day trading on 22 November 2021, after the Capital Markets
+Authority's approval of 26 October 2021 (its press release of 3 December 2021), and FME's
+block starts that day; a flagged trade dated earlier raises `ValueError`. Not modeled: the
+exchange waived its whole levy on a day trade's second leg from 6 July 2022, for 30 days,
+and extended the waiver to the end of 2022 (its press releases of 6 July and 9 September
+2022). No text on the rebate after 2022 was found, and FME keeps the guidelines' 5 %
+throughout.
 
 ## 6. Corporate actions and indices
 
@@ -740,7 +781,7 @@ guidelines for market intermediaries (2015).
 | Rule | FME | Source | Status |
 | :--- | :--- | :--- | :--- |
 | Start | the regime starts on 28 June 2010 | the Act was assented to on 31 December 2009, published on 15 January 2010 and commenced on 28 June 2010 (Legal Notice 89 of 2010) | follows |
-| Cash-transaction report | each fill at or above the threshold is filed, whether it looks suspicious or not: FMU 1,300,000 to 5 October 2023, FMU 1,950,000 from 6 October 2023 | section 44(6): reports on "all cash transactions equivalent to or exceeding the amount prescribed in the Fourth Schedule, whether they appear to be suspicious or not". The regulations ask the same of each cash transaction "equivalent to or exceeding" US\$10,000 (the 2013 Regulations, regulation 34(1), in force from 5 April 2013) and US\$15,000 (the 2023 Regulations, regulation 40(1), in force from 6 October 2023, when they replaced the 2013 Regulations); the Capital Markets Authority's guidelines apply regulation 34 to market intermediaries (paragraph 11). The Fourth Schedule reads "cash transactions exceeding US\$ 15,000" from 15 September 2023 (the Anti-Money Laundering and Combating of Terrorism Financing Laws (Amendment) Act, 2023, No. 10 of 2023; assent 1 September 2023). From 28 June 2010 to 4 April 2013, FME applies the same US\$10,000: the Act's original Fourth Schedule was not read, and [Eastern and Southern Africa Anti-Money Laundering Group (2022, para. 122)](#ref-easternandsouthernafricaantimoneylaunderinggroup2022) gives US\$10,000 as the threshold before the amendment | follows in form: the Act does not define a cash transaction, and FME treats each fill's value as one. The threshold rises on 6 October 2023, when regulation 34's US\$10,000 ended, three weeks after the Fourth Schedule's rise: a reporting institution bound by both reported from US\$10,000 until then. Both amounts convert at FME's default exchange rate, 130 FMU per US dollar |
+| Cash-transaction report | each fill at or above the threshold is filed, whether it looks suspicious or not: FMU 1,300,000 to 5 October 2023, FMU 1,950,000 from 6 October 2023 | section 44(6): reports on "all cash transactions equivalent to or exceeding the amount prescribed in the Fourth Schedule, whether they appear to be suspicious or not". The regulations ask the same of each cash transaction "equivalent to or exceeding" US\$10,000 (the 2013 Regulations, regulation 34(1), in force from 28 March 2013, the date of their Gazette supplement) and US\$15,000 (the 2023 Regulations, regulation 40(1), in force from 6 October 2023, when they replaced the 2013 Regulations); the Capital Markets Authority's guidelines apply regulation 34 to market intermediaries (paragraph 11). The Fourth Schedule reads "cash transactions exceeding US\$ 15,000" from 15 September 2023 (the Anti-Money Laundering and Combating of Terrorism Financing Laws (Amendment) Act, 2023, No. 10 of 2023; assent 1 September 2023). From 28 June 2010 to 27 March 2013, FME applies the same US\$10,000: the Act's original Fourth Schedule was not read, and [Eastern and Southern Africa Anti-Money Laundering Group (2022, para. 122)](#ref-easternandsouthernafricaantimoneylaunderinggroup2022) gives US\$10,000 as the threshold before the amendment | follows in form: the Act does not define a cash transaction, and FME treats each fill's value as one. The threshold rises on 6 October 2023, when regulation 34's US\$10,000 ended, three weeks after the Fourth Schedule's rise: a reporting institution bound by both reported from US\$10,000 until then. Both amounts convert at FME's default exchange rate, 130 FMU per US dollar |
 | Daily-total flag | once per trader per day, the first fill below the threshold that finds the trader's total for the day at or above it is flagged; every fill, reported or not, counts toward the total | none: the Act and both regulations ask for one report per cash transaction and add no transactions together. The nearest rule is in the Capital Markets Authority's guidelines, whose indicators of potential money laundering include a customer who "funds, deposits, withdraws or purchases financial or monetary instruments below a threshold amount in order to avoid any reporting or recordkeeping requirements" (Appendix I, item 27); a suspicion is reported "immediately or in any case within seven days" (paragraph 10(2)) | stylized |
 | Pre-trade screening | at order entry, an order from a sanctioned trader or a frozen account is blocked (a sanctioned trader's account is also frozen); at each day's open, such an account's open orders are canceled and their holds released | the Act requires reports on "all suspicious transactions, including attempted transactions" (section 44(3)); the Capital Markets Authority's guidelines ask a market intermediary, once a customer's match with a sanctions list is confirmed, to "immediately freeze the customer's funds or block the transaction, where applicable, if it is an existing customer without delay and without notice to the entity" (paragraph 18(6)(a)) | follows in form: a daily step acts at the first open after the listing, and FME files no report on a blocked order |
 
@@ -790,7 +831,7 @@ call-over market already owned the listed shares.
 **Sourced.**
 
 - Brokerage: each archetype's rate is a negotiated rate below the statutory cap of 1.76 %
-  on trades up to KES 100,000 (section 5.1; the schedule in force from 11 March 2016).
+  on trades up to KES 100,000 (section 5.1; the schedule in force from 26 February 2016).
   Retail pays the cap; the others' discounts are stylized.
 - Retail's holding period, 101 days: [Barber and Odean (2000)](#ref-barber2000). The average household turns
   over 75 % of its portfolio a year (p. 773); the most active fifth, 21.49 % a month
@@ -861,7 +902,8 @@ study" lists the rest.
   2022; Capital Markets (Licensing Requirements) (General) Regulations, 2025 (Legal Notice
   197 of 2025). Section 5.1.
 - Capital Markets (Securities Lending, Borrowing and Short-selling) Regulations, 2017
-  (Legal Notice 295 of 2017).
+  (Legal Notice 295 of 2017; Kenya Gazette Supplement No. 191, 29 December 2017; listed in
+  the Kenya Gazette of 12 January 2018).
 - Capital Markets (Public Offers, Listings and Disclosures) Regulations, 2023 (Legal Notice
   172 of 2023). Kenya Law, as at 15 December 2023.
 - Capital Markets Authority. Gazette Notice No. 1421, *Guidelines on the Prevention of Money
@@ -883,6 +925,13 @@ study" lists the rest.
 - Nairobi Securities Exchange. *The Nairobi Securities Exchange Direct Market Access
   Guidelines*, October 2019.
   <https://www.nse.co.ke/wp-content/uploads/guidelines-on-direct-market-access-october-2019.pdf>.
+- Nairobi Securities Exchange. *Day Trading Operational Guidelines* (file dated 1 September
+  2021). <https://www.nse.co.ke/wp-content/uploads/NSE-Day-Trading-Operational-Guidelines.pdf>.
+- Nairobi Securities Exchange. Press releases on day trading: 3 December 2021 (the launch),
+  6 July 2022 and 9 September 2022 (the levy waiver). Section 5.4.
+  <https://www.nse.co.ke/wp-content/uploads/press-release-nse-launches-day-trading.pdf>,
+  <https://www.nse.co.ke/wp-content/uploads/Press-Release-NSE-Waives-100-Exchange-Levy-on-all-Equity-Day-Trades-for-the-Next-30-Days..pdf>,
+  <https://www.nse.co.ke/wp-content/uploads/Press-release-NSE-EXTENDS-FEES-WAVIER-ON-DAY-TRADES.pdf>.
 - Nairobi Securities Exchange. *Ground Rules* for the NSE 20 (v1.6), NSE 25 (v1.4) and NSE
   10 (v2.0) Share Indices (21 May 2025) and for the NSE All Share Index; *2025 Combined
   Corporate Calendar*. nse.co.ke.
@@ -891,8 +940,10 @@ study" lists the rest.
   2025; and the Anti-Money Laundering and Combating of Terrorism Financing Laws
   (Amendment) Act, 2023 (No. 10 of 2023).
 - Proceeds of Crime and Anti-Money Laundering Regulations, 2013 (Legal Notice 59 of 2013;
-  Kenya Gazette Vol. CXV No. 57, 5 April 2013). Kenya Law, as at 31 December 2022. The
-  2023 Regulations, regulation 49, revoke them as L.N. 58 of 2013.
+  Kenya Gazette Supplement No. 52, 28 March 2013; listed in the Kenya Gazette Vol. CXV
+  No. 57, 5 April 2013). Kenya Law, as at 31 December 2022. The
+  2023 Regulations, regulation 49, revoke them by title; the regulation's heading cites
+  "L.N. No. 58 of 2013", the number of another notice.
 - Proceeds of Crime and Anti-Money Laundering Regulations, 2023 (Legal Notice 153 of 2023;
   Kenya Gazette Vol. CXXV No. 245, 17 November 2023; commenced on 6 October 2023). Kenya
   Law, as at 17 November 2023.

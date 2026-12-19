@@ -2,8 +2,8 @@
 FME Regulatory Engine
 =====================
 
-Central coordinator for FME's trading rules and regulations: every simulation
-component reads the rules through this engine.
+Central coordinator for FME's trading rules: every simulation component reads
+the rules through this engine.
 
 The RegulatoryEngine provides:
 - Timeline-aware rules enforcement

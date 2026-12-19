@@ -1,6 +1,6 @@
 """
-FME Board Lot Rules
-===================
+Boards and board lots by era
+============================
 
 Timeline-aware board lot definitions for routing orders to appropriate boards.
 

@@ -2,10 +2,10 @@
 Formal Market Maker (Post-2014)
 ===============================
 
-FME market-participant rules compliant market maker.
+A formal market maker under the market-making rules FME follows.
 
-Requirements (from FME):
-------------------------
+Requirements (FME's own stylized values, with no cited source):
+---------------------------------------------------------------
 - Minimum capital: 100M FMU
 - Minimum liquid capital: 30M FMU
 - Quote obligations for assigned securities

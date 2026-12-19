@@ -57,7 +57,12 @@ from ..core.regulatory.era_profile import (
     settlement_cycle_for_date,
 )
 from ..core.regulatory.trading_sessions import session_hours_on
-from ..frictions.fees import FeeEngine, fee_schedule_dates, participant_fee_engine
+from ..frictions.fees import (
+    FeeEngine,
+    fee_schedule_dates,
+    participant_fee_engine,
+    statutory_levy_rates,
+)
 from ..synthetic.stylized_facts import (
     daily_acf_curves,
     daily_excess_kurtosis,
@@ -679,8 +684,11 @@ COST_GROUPS: Tuple[Tuple[str, str], ...] = (
 )
 
 #: The group of every component ``FeeEngine.equity_trade_cost`` returns.
-#: ``FeeBreakdown`` names its components but does not group them; a component
-#: missing here raises in :func:`plot_trading_cost` rather than vanish.
+#: ``FeeBreakdown`` names its components but does not group them. A levy the
+#: schedule names that is not listed here, as in a schedule loaded through the
+#: config override, is a statutory levy (``statutory_levy_rates``); any other
+#: component missing here raises in :func:`plot_trading_cost` rather than
+#: vanish.
 COMPONENT_GROUPS: Dict[str, str] = {
     "brokerage": "brokerage",
     "minimum_commission_topup": "brokerage",
@@ -702,11 +710,14 @@ _GROUP_KEYS = tuple(key for key, _ in COST_GROUPS)
 def _trade_cost(on: dt.date, value: float, archetype) -> Dict[str, Tuple[float, ...]]:
     """A buy's and a sell's cost on ``on``, per group, as % of ``value``."""
     engine = FeeEngine(on=on) if archetype is None else participant_fee_engine(on, archetype)
+    levies = statutory_levy_rates(on)
     out: Dict[str, Tuple[float, ...]] = {}
     for side in ("buy", "sell"):
         groups = dict.fromkeys(_GROUP_KEYS, 0.0)
         for component, amount in engine.equity_trade_cost(value, side).items():
             group = COMPONENT_GROUPS.get(component)
+            if group is None and component in levies:
+                group = "levies"
             if group is None:
                 raise ValueError(
                     f"the fee engine returned {component!r}, which no cost group holds: "

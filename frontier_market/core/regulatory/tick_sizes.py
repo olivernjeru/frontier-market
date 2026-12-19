@@ -1,8 +1,10 @@
 """
-FME Tick Size Rules
-===================
+Tick sizes by era
+=================
 
-Enforces FME-mandated price increments (bidding advances) based on price level.
+Enforces the price increments (bidding advances) by price level: R2023 Rule
+5.9's table from 11 September 2006 and the floor's dealing spreads before it
+(``docs/INSTITUTIONAL_DESIGN_SOURCES.md``, section 2.1).
 
 Tick Size Table (automated trading, from 11 September 2006; Rule 5.9):
 ----------------------------------------------------------------------
@@ -209,7 +211,7 @@ class TickSizeRules:
 
     def describe(self) -> str:
         """Get human-readable description of tick size rules."""
-        lines = ["FME Tick Size Rules:", "-" * 30]
+        lines = ["FME Tick Sizes:", "-" * 30]
         prev_max = 0.0
         for max_price, tick in self.TICK_TABLE:
             if max_price == float("inf"):

@@ -47,7 +47,7 @@ MIN_SLB_QUANTITY = 100    # FME design parameter
 # default makes the same seed produce different loan dates on different days
 # and stamps a historical study's borrows with the present. Chosen to match the
 # ``DEFAULT_FEE_DATE`` convention in ``frictions/fees.py`` -- SLB has been
-# permitted on the exchange since 12 January 2018, so this sits inside the regime that
+# permitted on the exchange since 29 December 2017, so this sits inside the regime that
 # allows the transaction at all.
 DEFAULT_SLB_DATE = date(2022, 8, 12)
 # --- Loan tenor and collateral ---------------------------------------------

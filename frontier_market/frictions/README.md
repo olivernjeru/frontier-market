@@ -9,7 +9,7 @@ what the FME charges and how it impacts prices, and to edit those knobs.
 
 | Module | Friction | What it models |
 |---|---|---|
-| [`fees.py`](fees.py) | Transaction costs | Brokerage, statutory levies, VAT, day-trading rebates — timeline-aware (`FeeEngine`); `equity_trade_cost(value, side, quantity)` returns a `FeeBreakdown`: the components, the amount charged in `.total`, the brokerage tier in `.info["tier"]` |
+| [`fees.py`](fees.py) | Transaction costs | Brokerage, statutory levies, VAT, day-trading rebates — timeline-aware (`FeeEngine`); `equity_trade_cost(value, side, quantity)` returns a `FeeBreakdown`: the components, the amount charged in `.total`, the brokerage tier in `.info["tier"]`; `statutory_levy_rates(on)` gives each levy's rate on a date |
 | [`bid_ask_spread.py`](bid_ask_spread.py) | Spreads | Liquidity-tier bid/ask spreads, tick-aligned quotes (`BidAskSpreadModel`), over five `LiquidityTier` bands, `TIER_1_HIGHLY_LIQUID` to `TIER_5_HIGHLY_ILLIQUID` |
 | [`market_impact.py`](market_impact.py) | Impact & slippage | Square-root-law price impact, tier-aware; no parameter is fitted to market data (`EnhancedMarketImpactModel`) |
 | [`registry.py`](registry.py) | Knob loader | Loads the editable tier tables from `config/frictions.yaml` (`FrictionRegistry`) |
@@ -118,7 +118,7 @@ cites and quotes it).
   FME charges this maximum, as it charges each schedule's maximum percentage, and the
   negotiated discount does not scale it. An odd lot worth more pays the schedule's
   odd-lot rate (`odd_lots.rate_above_threshold`) on its whole value, at the negotiated
-  discount: 1.8 % before 11 March 2016, against 1.80 % and then 1.78 % for a small
+  discount: 1.8 % before 26 February 2016, against 1.80 % and then 1.78 % for a small
   board-lot trade, and 1.76 % from that date at any value, where a board lot above
   100,000 FMU pays at most 1.36 %. The exchange's commission scales before 19 July
   2002 have no odd-lot rule.
@@ -173,7 +173,7 @@ expressed against that cap. Retail and crowdfunding sit exactly AT 1.76 %, and e
 other archetype below it (market_maker 0.455, fund_manager 0.568,
 institutional 0.682). A participant pays the same share of whichever cap is in
 force: on a small trade, retail pays 1.80 % from 19 July 2002, 1.78 % from 29 October
-2004 and 1.76 % from 11 March 2016, and the market maker 45.5 % of each. On the
+2004 and 1.76 % from 26 February 2016, and the market maker 45.5 % of each. On the
 50,000 buy at the default fee date, retail pays 1,060.00 and the market maker
 580.00. The exchange's scales before 19 July 2002 charge every seat alike.
 
@@ -197,12 +197,32 @@ that band); and brokerage carries VAT only from 25 April 2020 to 15 December 202
 A fee the schedule takes out of the broker's commission (the two 0.01 % fund fees of
 the 2002 schedule) is not charged to the investor.
 
+**Every levy a schedule names is charged.** One reader, `fees._levy_rates`, turns a
+schedule row's `statutory_fees` into rates, and both a trade's breakdown
+(`equity_trade_cost`) and `statutory_levy_rates` / `statutory_fee_rate` use it, so a
+trade's levies always equal the schedule's. FME's six levies keep their line names
+(`cmr_investor_fee`, `icf_broker_contribution`, `fme_fee`,
+`fme_compensation_fund_fee`, `cdr_fee`, `cdr_guarantee_fund_fee`), whichever of their
+two names the schedule uses. Any other numeric levy, as in a schedule loaded through
+the config override (`engine.loader.set_config_root` or `FME_SIM_CONFIG_PATH`), is
+charged under its own name, after the six, and the cost plot counts it among the
+statutory levies. A levy of zero takes no line; an entry that is not a number is
+skipped. The reader refuses (`ValueError`) a levy given under both of its names, a
+true/false value, and a name another line uses (`brokerage`, `stamp_duty`, ...),
+which would overwrite that line. It makes one pass over the row and keys its result
+by line name in a fixed order, the six first. The shipped schedule uses the six names
+on every row. A 0.05 % levy added to its 2016 row under another name raises a
+100,000 FMU buy on 12 August 2022 from 2,120.00 to 2,170.00
+(`tests/test_loaded_schedule_levies.py`).
+
 **Minimum commission is floored on brokerage + VAT only**, never on the
 statutory levies, which are owed in full at any ticket size. The shortfall is
 added as a `minimum_commission_topup` component, so the breakdown shows it and
 `.total` includes it.
 
-**`is_day_trading` is left off.** Day-trading rebates exist only from 2017; on
+**`is_day_trading` is left off.** Day-trading rebates exist only from 22 November 2021,
+when the exchange launched day trading (sources document, section 5.4). The caller flags
+a trade that offsets a position opened the same day: FME pairs no trades. On
 any earlier date `FeeEngine` raises `ValueError` from `_get_rule`.
 
 ## Reproducibility: no default reads the wall clock

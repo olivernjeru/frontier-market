@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import math
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Set, Tuple
 
 from ..engine.loader import load_yaml
 from ..engine.resolver import resolve_effective_item
@@ -30,7 +30,7 @@ PHYSICAL_SETTLEMENT_RATE = 0.0010  # 0.10%
 # the calendar, so the
 # same script would price differently in different years.
 #
-# 2022-08-12 lies inside the 2016 statutory schedule (in force from 2016-03-11
+# 2022-08-12 lies inside the 2016 statutory schedule (in force from 2016-02-26
 # in ``config/market_data/fees.yaml``; the 2025 schedule keeps its values), so a
 # default-constructed engine prices exactly as one dated to any day from 16
 # December 2021, when brokerage stopped carrying VAT. It is a fallback, not a
@@ -39,8 +39,67 @@ DEFAULT_FEE_DATE = dt.date(2022, 8, 12)
 
 # The schedule the archetypes' brokerage rates are set against: each rate is
 # that schedule's small-trade cap (1.76 %) or a negotiated share of it. A
-# participant pays the same share of the cap in force on the trade date.
-ARCHETYPE_RATE_REFERENCE_DATE = dt.date(2016, 3, 11)
+# participant pays the same share of the cap in force on the trade date. The
+# date is the 2016 schedule's first day.
+ARCHETYPE_RATE_REFERENCE_DATE = dt.date(2016, 2, 26)
+
+
+# The six statutory levies of FME's own schedule: the line each takes in a
+# trade's breakdown, and the name the schedule gives it. A schedule may give a
+# levy under either name.
+_LEVY_LINE_NAMES: Dict[str, str] = {
+    "cmr_investor_fee": "cmr_transaction_fee",
+    "icf_broker_contribution": "cmr_investor_compensation_fund_fee",
+    "fme_fee": "fme_transaction_fee",
+    "fme_compensation_fund_fee": "fme_compensation_fund_fee",
+    "cdr_fee": "cdr_transaction_fee",
+    "cdr_guarantee_fund_fee": "cdr_guarantee_fund_fee",
+}
+
+# The breakdown's other lines, and the keys ``FeeBreakdown.to_dict`` adds. A
+# levy under one of these names would overwrite that line, so it is refused.
+_RESERVED_LINE_NAMES = frozenset({
+    "brokerage", "vat_on_brokerage", "minimum_commission_topup", "stamp_duty",
+    "contract_note_stamp_duty", "physical_settlement_cost", "total", "tier",
+})
+
+
+def _levy_rates(statutory: Mapping[str, Any]) -> Dict[str, float]:
+    """Every levy in a schedule's ``statutory_fees``, as a fraction of the
+    consideration, keyed by the line it takes in a trade's breakdown.
+
+    FME's six levies take their lines from ``_LEVY_LINE_NAMES``, in that order,
+    whichever of their two names the schedule uses. Any other levy, as in a
+    schedule loaded through the config override, is priced under its own name,
+    after them, in the schedule's order. A levy of zero takes no line. An entry
+    that is not a number is not a levy and is skipped.
+
+    Raises ``ValueError`` for a levy given under both of its names, for a
+    true/false value (Python counts ``True`` as 1, a 100 % levy), and for a name
+    another line of the breakdown uses. This is the one reader of the levies:
+    :meth:`FeeEngine.equity_trade_cost` and :func:`statutory_levy_rates` both
+    call it, so a trade's levies and the schedule's cannot disagree.
+    """
+    line_of = {schedule: line for line, schedule in _LEVY_LINE_NAMES.items()}
+    known: Dict[str, float] = {}
+    other: Dict[str, float] = {}
+    for name, value in statutory.items():
+        if isinstance(value, bool):
+            raise ValueError(
+                f"statutory fee {name!r} is {value!r}: a levy is a rate, not true or false")
+        if not isinstance(value, (int, float)):
+            continue
+        line = line_of.get(name, name)
+        if line in known or line in other:
+            raise ValueError(
+                f"the schedule gives the levy {line!r} twice, under both of its names")
+        if line in _RESERVED_LINE_NAMES:
+            raise ValueError(
+                f"statutory fee {name!r} has the name of another line of a trade's breakdown")
+        (known if line in _LEVY_LINE_NAMES else other)[line] = float(value)
+    rates = {line: known[line] for line in _LEVY_LINE_NAMES if line in known}
+    rates.update(other)
+    return {line: rate for line, rate in rates.items() if rate}
 
 
 class FeeEngine:
@@ -55,7 +114,9 @@ class FeeEngine:
     - vat_rate: VAT rate on brokerage; by default the rate in force on ``on``
       from the schedule's dated VAT table
     - brokerage_rate_multiplier: Multiplier for negotiated rates below regulatory maximum (0.0-1.0)
-    - is_day_trading: Whether to apply day trading rebates (default False)
+    - is_day_trading: Whether to apply day trading rebates (default False): the
+      rebate on a trade that offsets a position opened the same day, from
+      22 November 2021. The caller flags the trade; the engine pairs none
     - minimum_commission: A broker's minimum commission (default 0.0, none)
 
     Methods:
@@ -69,7 +130,7 @@ class FeeEngine:
     the statutory schedules, an odd lot worth up to the schedule's value
     threshold (3,000 FMU) pays the schedule's odd-lot commission (100 FMU), the
     most the schedule allows, and an odd lot worth more pays the schedule's
-    odd-lot rate (1.8 % before 11 March 2016, 1.76 % after) at the negotiated
+    odd-lot rate (1.8 % before 26 February 2016, 1.76 % after) at the negotiated
     discount, whatever its value; the statutory fees are added on top. A
     board-lot trade pays the tiered percentage. The engine recognizes an odd
     lot only when it is given the share quantity.
@@ -336,10 +397,11 @@ class FeeEngine:
     ) -> tuple[str, Dict[str, float]]:
         """Day-trading fees when the standard brokerage rates cannot be resolved.
 
-        Unreachable with the shipped schedule: every year from 2017 resolves
-        standard rates and returns through ``_equity_itemized_day_trading``,
-        and every earlier year raises ``ValueError`` from ``_get_rule`` first,
-        because day-trading rebates did not exist. A fee engine that cannot
+        Unreachable with the shipped schedule: every date from 22 November 2021
+        resolves standard rates and returns through
+        ``_equity_itemized_day_trading``, and every earlier date raises
+        ``ValueError`` from ``_get_rule`` first, because day-trading rebates did
+        not exist. A fee engine that cannot
         resolve its own brokerage schedule has no defensible number to return,
         so this raises instead of approximating.
         """
@@ -354,13 +416,9 @@ class FeeEngine:
     def _statutory_lines(
         self, statutory: Dict[str, Any], fmu_value: float
     ) -> Dict[str, float]:
-        """The schedule's statutory levies on one trade, under their result names."""
-        lines: Dict[str, float] = {}
-        for old_name, new_name in self._get_fee_name_mapping().items():
-            v = statutory.get(new_name) or statutory.get(old_name)
-            if isinstance(v, (int, float)):
-                lines[old_name] = v * fmu_value
-        return lines
+        """The schedule's statutory levies on one trade, by line name: every
+        numeric levy, FME's six first (``_levy_rates``)."""
+        return {line: rate * fmu_value for line, rate in _levy_rates(statutory).items()}
 
     def _equity_itemized_exchange_scale(
         self,
@@ -481,17 +539,6 @@ class FeeEngine:
 
         return tier, result
 
-    def _get_fee_name_mapping(self) -> Dict[str, str]:
-        """Map old fee names to new fee names for compatibility."""
-        return {
-            "cmr_investor_fee": "cmr_transaction_fee",
-            "icf_broker_contribution": "cmr_investor_compensation_fund_fee",
-            "fme_fee": "fme_transaction_fee",
-            "fme_compensation_fund_fee": "fme_compensation_fund_fee",
-            "cdr_fee": "cdr_transaction_fee",
-            "cdr_guarantee_fund_fee": "cdr_guarantee_fund_fee",
-        }
-
 
 # ---------------------------------------------------------------------------
 # Wiring: a per-participant, era-correct fee engine for MarketSimulation
@@ -503,7 +550,7 @@ def regulatory_brokerage_max(on: dt.date, *, include_projected: bool = False) ->
 
     Read from the schedule rather than hardcoded, so it stays era-correct: the
     statutory schedules cap small trades at 1.80 % from 19 July 2002, 1.78 %
-    from 29 October 2004 and 1.76 % from 11 March 2016, and the eras before
+    from 29 October 2004 and 1.76 % from 26 February 2016, and the eras before
     19 July 2002 have no cap: the exchange's fixed commission scale applies to
     every seat.
 
@@ -516,14 +563,25 @@ def regulatory_brokerage_max(on: dt.date, *, include_projected: bool = False) ->
     return float(small.get("brokerage_max", 0.0) or 0.0)
 
 
-def statutory_fee_rate(on: dt.date, *, include_projected: bool = False) -> float:
-    """The statutory levies one side pays on ``on``, as a fraction of the
-    consideration: the sum of the schedule's ``statutory_fees`` (0.34 % under
-    the 2016 schedule). Stamp duties and VAT are not included."""
+def statutory_levy_rates(
+    on: dt.date, *, include_projected: bool = False
+) -> Dict[str, float]:
+    """The statutory levies one side pays on ``on``, each as a fraction of the
+    consideration, keyed by the line it takes in
+    :meth:`FeeEngine.equity_trade_cost`'s breakdown. Every numeric levy in the
+    schedule is included; one that is not among FME's six keeps its own name.
+    Stamp duties and VAT are not levies here."""
     engine = FeeEngine(on=on, include_projected=include_projected)
     comps = engine._get_rule("shares_transaction_fees")["components"]
-    statutory = comps.get("statutory_fees") or {}
-    return float(exact_sum(v for v in statutory.values() if isinstance(v, (int, float))))
+    return _levy_rates(comps.get("statutory_fees") or {})
+
+
+def statutory_fee_rate(on: dt.date, *, include_projected: bool = False) -> float:
+    """The statutory levies one side pays on ``on``, as a fraction of the
+    consideration: the sum of :func:`statutory_levy_rates` (0.34 % under the
+    2016 schedule). Stamp duties and VAT are not included."""
+    rates = statutory_levy_rates(on, include_projected=include_projected)
+    return float(exact_sum(rates.values()))
 
 
 def fee_schedule_dates(*, include_projected: bool = False) -> Tuple[dt.date, ...]:
@@ -585,7 +643,7 @@ def participant_fee_engine(
       fund_manager 0.568), so the multiplier is the
       discount, and a participant pays the same share of whichever cap is in
       force: retail pays 1.80 % on a small trade from 19 July 2002, 1.78 % from
-      29 October 2004 and 1.76 % from 11 March 2016. The exchange scales before
+      29 October 2004 and 1.76 % from 26 February 2016. The exchange scales before
       19 July 2002 ignore it.
     * ``minimum_commission`` from the same archetype (0.0 for every shipped
       archetype). VAT comes from the schedule's dated table.
@@ -654,8 +712,9 @@ def fee_engine_factory(
     include_projected
         Resolve rules marked projected as well as enacted ones.
     is_day_trading
-        Apply day-trading rebates. **Only valid from 2017**: earlier dates have
-        no day-trading rule and ``FeeEngine`` raises. Left ``False`` by default
+        Apply day-trading rebates. **Only valid from 22 November 2021**, when
+        the exchange launched day trading: earlier dates have no day-trading
+        rule and ``FeeEngine`` raises. Left ``False`` by default
         for exactly that reason.
     """
     # Engines depend only on (date, archetype), never on the seat, so one per

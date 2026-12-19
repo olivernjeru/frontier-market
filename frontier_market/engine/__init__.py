@@ -16,7 +16,7 @@ Usage:
 >>>
 >>> # The latest entry in force on a date
 >>> schedules = [{"effective_from": "2002-07-19", "rate": 1.8},
-...              {"effective_from": "2016-03-11", "rate": 1.76}]
+...              {"effective_from": "2016-02-26", "rate": 1.76}]
 >>> resolve_effective_item(schedules, date(2024, 3, 1))["rate"]
 1.76
 """

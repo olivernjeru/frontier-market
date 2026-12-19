@@ -395,7 +395,7 @@ capital can be reused. Not measured: the size of that effect on returns.
 
 ### 14. Short selling and securities lending
 
-*Rule.* Covered short selling only, from 12 January 2018 and in Index-20 names. A short sale
+*Rule.* Covered short selling only, from 29 December 2017 and in Index-20 names. A short sale
 needs a borrow located when the order is placed and 110 % collateral marked to market daily;
 a short position above 5 % of issued shares is disclosed; and a cap of 10 % applies to each
 participant's short position in a security. Off by default; `build_scenario(slb_market=True)`

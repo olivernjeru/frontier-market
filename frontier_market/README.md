@@ -27,6 +27,7 @@ settlement. The dates on which the rules change follow the same market's history
 | You want | Read |
 | :--- | :--- |
 | A short guide in plain English: what FME is, a trade and a run in three diagrams, and what the simulator cannot tell you (with a PDF beside it) | [`docs/FME_EXPLAINED.md`](docs/FME_EXPLAINED.md) |
+| Three worked examples, each changing one rule in a simulated year: a shorter settlement cycle, short selling with a lending market, a lower exchange fee | [`../examples/README.md`](../examples/README.md) |
 | The complete technical reference (Markdown, with a PDF build beside it) | [`docs/FRONTIER_MARKET_TECHNICAL_REFERENCE.md`](docs/FRONTIER_MARKET_TECHNICAL_REFERENCE.md) |
 | Why the market's rules are what they are: each design decision, its trade-off and its consequence, with charts of a run and of the stylized facts (with a PDF beside it) | [`docs/MARKET_DESIGN.md`](docs/MARKET_DESIGN.md) |
 | The synthetic world generator | [`synthetic/README.md`](synthetic/README.md) |

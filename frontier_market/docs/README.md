@@ -160,7 +160,8 @@ PYTHONPATH=.. .venv/bin/python -m pytest \
     frontier_market/tests/test_technical_reference_is_current.py -q
 ```
 
-It checks the source fingerprint, the front-matter counts, byte-equality of the
+It checks the source fingerprint, the front-matter counts and both front-matter
+versions (the document's and the package's, each the package version), byte-equality of the
 manifest and of every generated region, that the PDF was built from the current
 Markdown (its Subject carries the Markdown's hash), that every cited path exists, that every
 `file.py::Symbol` citation names a symbol that file actually defines, that

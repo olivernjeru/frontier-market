@@ -95,6 +95,6 @@ calls it before booking either part of a sell, and `open_short` calls it before
 it borrows, so a refused short leaves no loan behind.
 
 **Eligibility is era- and index-gated.** Shorting is refused before
-`SHORT_SELLING_EFFECTIVE_DATE` (12 January 2018) and for non-Index-20 names. Both are
+`SHORT_SELLING_EFFECTIVE_DATE` (29 December 2017) and for non-Index-20 names. Both are
 relaxed by the `enforce_rules=False` research toggle, which also switches
 `_borrowable_tickers` from the Index-20 set to every ticker with issuance data.
